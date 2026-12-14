@@ -2,20 +2,20 @@
 <html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvCJ3IeAucQshi8YpokJjdVeR6mC5cDNPPKM3kutpFA='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v/UDEuZkz0Rsu04hlNRa+nX5DaBJ0K7BWtm4XzFAnoY='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07131e">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="在西北太平洋真实地形上，切换模拟灯光和历史 AIS，拖动复核名额，在一张地图上对照不同的鱿钓渔业复核方案。">
+<meta name="description" content="先查哪 4 处？在同一张地图上，看看历史渔船轨迹如何改变只看卫星灯光时的选择。真实地形，模拟信号。">
 <title>SquidScope · 夜海图谱</title>
 <meta property="og:site_name" content="SquidScope">
 <meta property="og:title" content="SquidScope · 夜海图谱">
-<meta property="og:description" content="Move reviews between regions, change the ranking and compare two decisions on one map. Real geography, simulated signals.">
+<meta property="og:description" content="Four checks, one map. See how vessel tracks change which areas you would review first. Real geography, simulated signals.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lucasje308-spec.github.io/squid-scope/">
 <meta property="og:image" content="https://lucasje308-spec.github.io/squid-scope/assets/preview.png">
-<meta property="og:image:alt" content="SquidScope. A simulated review schedule on the northwestern Pacific.">
+<meta property="og:image:alt" content="SquidScope. Four areas selected by simulated night lights in the Northwest Pacific.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSI+Cjx0aXRsZT5TcXVpZFNjb3BlPC90aXRsZT4KPHBhdGggZmlsbD0iI2ZmYzU3MSIgZD0iTTI0IDIgMzMuNyAxMy4yQzM2LjggMTYuOCAzOSAyMS42IDM5IDI1LjJsLTYuMS0xLjljLTEuMSAzLjItNC4yIDUuMi04LjkgNS4ycy03LjgtMi04LjktNS4yTDkgMjUuMmMwLTMuNiAyLjItOC40IDUuMy0xMkwyNCAyWiIvPgo8cGF0aCBmaWxsPSIjMDgxODI3IiBkPSJNMjQgNy44YzMuNyA1IDYuNyA5LjIgNi43IDEzLjVhNi43IDYuNyAwIDAgMS0xMy40IDBjMC00LjMgMy04LjUgNi43LTEzLjUiLz4KPGNpcmNsZSBjeD0iMjQiIGN5PSIyMSIgcj0iMy41IiBmaWxsPSIjZmNmYmViIi8+CjxwYXRoIGQ9Ik0xMS40IDM4LjZjNC42LS43IDcuNC0zLjcgNy40LThtLS4yIDEzLjRjNC0zLjkgNS40LTcuNyA1LjQtMTIuMm01LjItMS4yYzAgNyAzLjggMTAuMyA5LjQgMTAuM00zNCAyOC41Yy41IDMuNCAyLjUgNS4xIDUuOCA1LjFNMTQgMjguNWMtLjMgMi0xLjMgMy4yLTMuOSAzLjkiIHN0cm9rZT0iIzY1ZGZkNSIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K">
 <style>
@@ -501,7 +501,7 @@ dialog::backdrop{background:#000b15ac;backdrop-filter:blur(4px)}
  #quota{gap:4px}
  .caphead label{max-width:51px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 /* Drag a tag to balance reviews across regions. */
 .badge{cursor:grab;touch-action:none;user-select:none}
 .badge em{width:7px;height:14px;display:block;background:radial-gradient(circle,#accad8 1px,transparent 1.35px) 0 0/4px 5px;opacity:.7;margin:0 0 0 2px}
@@ -1001,12 +1001,193 @@ dialog::backdrop{background:#000b15ac;backdrop-filter:blur(4px)}
  #tour span:lang(en):after{content:"Tour"}
  #tour[aria-pressed=true] span:lang(en):after{content:"Stop"}
 }
+
+
+/* One comparison on first visit. Both views use the same sea, lights and ranking. */
+#glance{display:none}
+#viewToggle{width:auto;padding:0 12px;border:1px solid #476373;background:#0c2432;gap:7px}
+#viewToggle .i{width:17px;height:17px}
+#viewToggle:hover{background:#18374a;color:#fff;border-color:#90b3c6}
+@media(max-width:1030px){
+ body:not(.simple) #repo{display:none}
+ body:not(.simple) #viewToggle{width:34px;min-width:34px;padding:0;border:0;background:none}
+ body:not(.simple) #viewToggle span{display:none}
+}
+@media(max-width:560px){
+ body:not(.simple) .top #viewToggle{min-width:26px;width:28px}
+ body:not(.simple) .top #tour{padding:0;width:29px;min-width:26px}
+ body:not(.simple) .top #tour span{display:none}
+}
+@media(max-width:368px){
+ body:not(.simple) .top #about{padding:0;width:18px;min-width:18px;height:21px;box-shadow:none;background:none}
+ body:not(.simple) .top #about .i{display:block;width:16px;height:16px}
+ body:not(.simple) .top #about span,body:not(.simple) .top #about i{display:none}
+}
+body.simple{
+ --edge:clamp(26px,5.4vw,118px);--toppad:clamp(64px,11.4vh,118px);
+ --footpad:clamp(34px,6vh,70px);--accent:#74f1d5;
+ height:100vh;height:100dvh;min-height:310px;display:block;position:relative;overflow-x:hidden;
+ background:#061522
+}
+.simple main,.simple .ocean,.simple #chart{display:block;width:100%;height:100%;margin:0;min-height:0;min-width:0;padding:0}
+.simple .desk,.simple #timeline,.simple #chart>:not(#water):not(#glance),.simple #mapTags,
+.simple .top .product,.simple #about,.simple .top .tools>:not(#lang):not(#viewToggle){display:none!important}
+.simple #water{pointer-events:none;cursor:default;touch-action:auto}
+.simple .top{position:absolute;z-index:6;inset:0 0 auto;height:var(--toppad);border:0;background:none;padding:0 var(--edge);gap:10px}
+.simple .top h1{font-size:clamp(21px,1.75vw,30px);gap:10px;letter-spacing:-.035em}
+.simple .top h1 img{width:1.54em;height:1.54em}
+.simple .top .tools{gap:clamp(10px,1.25vw,24px);color:#deeef4}
+.simple .top .tools button{width:auto;min-width:38px;height:42px;font-size:14px}
+.simple .top #viewToggle{padding:0 16px;background:rgba(6,25,38,.56);border:1px solid #a9cbd44a;border-radius:24px;gap:9px;color:#e1f0f3;font-weight:500}
+.simple .top #viewToggle:hover{background:#143445;border-color:#92bacb88}
+.simple #glance{
+ position:absolute;inset:0;display:grid;align-content:center;
+ grid-template-columns:43% 53% 4%;grid-template-rows:1fr auto auto 1.16fr;
+ padding:var(--toppad) 0 var(--footpad);pointer-events:none;
+ background:linear-gradient(90deg,#041420fa 0%,#041421e6 19%,#041521bb 31%,#04162436 44%,#04162405 65%),
+ linear-gradient(180deg,#03121cd9 0%,#05182400 25%,#04111b00 72%,#04141ef7 100%);
+}
+#glance #field{grid-area:1/2/5/3;min-width:0;min-height:0;position:relative;align-self:stretch}
+#glance .intro{
+ grid-area:2/1;align-self:center;padding-left:calc(var(--edge) + 2.2vw);
+ position:relative;z-index:2;text-shadow:0 2px 12px #03132095
+}
+#glance .eyebrow{display:flex;align-items:center;color:#b5cfda;font-size:clamp(14px,1.12vw,21px);font-weight:500;letter-spacing:.17em;gap:12px;line-height:1.5}
+#glance .eyebrow:before{content:"";display:block;width:26px;height:2px;background:var(--accent);opacity:.85}
+#glance .eyebrow:lang(en){font-size:clamp(11px,.96vw,16px);letter-spacing:.15em;text-transform:uppercase}
+#question{font-size:clamp(30px,5.04vw,112px);line-height:1.42;font-weight:700;letter-spacing:-.035em;color:#f6fbfc;white-space:nowrap;margin:clamp(15px,2.4vh,32px) 0 clamp(16px,2.6vh,32px)}
+#question em{font-style:normal;color:var(--gold);font-family:"Segoe UI",Arial,sans-serif;letter-spacing:0;font-weight:700}
+#question:lang(en){font-size:min(4vw,90px);letter-spacing:-.05em;margin-top:clamp(14px,2.4vh,30px)}
+#answer{font-size:clamp(16px,1.35vw,27px);color:#d3e4e9;font-weight:400;line-height:1.75;max-width:28em;text-wrap:pretty}
+#answer b{color:var(--gold);font-weight:600}
+#glance.joint #answer b{color:var(--accent)}
+#tryTracks{
+ grid-area:3/1;align-self:start;justify-self:start;pointer-events:auto;
+ position:relative;margin-top:clamp(25px,4.6vh,54px);margin-left:calc(var(--edge) + 2.2vw);
+ min-width:clamp(190px,15.7vw,340px);height:clamp(54px,4.35vw,85px);padding:0 1.45em;gap:.65em;z-index:2;
+ border-radius:99px;background:var(--accent);color:#05292c;box-shadow:0 6px 34px rgba(48,216,194,.13);
+ font-size:clamp(17px,1.31vw,26px);font-weight:650;letter-spacing:.02em;transition:transform .18s,background .2s,box-shadow .18s
+}
+#tryTracks:lang(en){letter-spacing:0;min-width:13.6em}
+#tryTracks .i{width:1.3em;height:1.3em;stroke-width:1.8}
+#glance.joint #tryTracks{background:#ffcf81;box-shadow:0 6px 34px #efaa2415;color:#392308}
+@media(hover:hover){
+ #tryTracks:hover{background:#91fbe5;box-shadow:0 10px 36px #30d8c233}
+ #glance.joint #tryTracks:hover{background:#ffdb99;box-shadow:0 10px 36px #efaa2429}
+}
+#tryTracks:active{transform:scale(.97)}
+#tryTracks:focus-visible{outline:3px solid white;outline-offset:5px}
+.glanceFoot{position:absolute;left:var(--edge);right:var(--edge);bottom:calc(var(--footpad) * .64);display:flex;align-items:center;justify-content:space-between;color:#9db6c4;line-height:1.4;font-size:clamp(12px,.91vw,17px)}
+.glanceFoot span:first-child{display:flex;align-items:center;gap:.6em;letter-spacing:.035em;color:#b8cdd8}
+.glanceFoot span:first-child:before{content:"";width:6px;height:6px;background:var(--gold);border-radius:10px}
+#picks i{
+ --tile:#ffd17a;--shine:255,178,60;position:absolute;transform:translate(-50%,-50%);
+ width:var(--box);height:var(--box);border:clamp(2px,.17vw,4px) solid var(--tile);border-radius:12%;
+ box-shadow:0 0 15px rgba(var(--shine),.24),inset 0 0 18px rgba(var(--shine),.15),0 0 0 1px #32220040;
+ background:rgba(var(--shine),.09);transition:opacity .28s,transform .32s cubic-bezier(.27,.9,.32,1.2)
+}
+#picks i.new{--tile:#6fffea;--shine:23,243,199;background:rgba(var(--shine),.18);box-shadow:0 0 25px rgba(var(--shine),.38),inset 0 0 18px rgba(var(--shine),.3)}
+#glance:not(.joint) #picks .new,#glance.joint #picks .old{transform:translate(-50%,-50%) scale(.78);opacity:0}
+#pin{position:absolute;display:flex;align-items:center;gap:.6em;white-space:nowrap;transform:translate(-50%,0);border-radius:9px;padding:.6em 1em;color:#dceef3;background:#061724f0;box-shadow:0 4px 20px #0004;
+ border:1px solid #acc9d550;line-height:1.4;font-size:clamp(14px,1.07vw,22px);font-weight:500}
+#pin:before{content:"";position:absolute;bottom:100%;height:var(--stem);left:50%;width:1px;background:#dbf2ffaf}
+#pin:after{content:"";position:absolute;left:50%;bottom:calc(100% + var(--stem));transform:translate(-50%,50%);width:.52em;height:.52em;box-shadow:0 0 0 4px #cfefff22;border-radius:50%;background:#ddf5ff}
+#pin strong{font-weight:500;color:#a7becd}
+#glance.joint #pin{border-color:#79eddc8a;color:#edfffd}
+#glance.joint #pin strong{color:var(--accent);font-weight:650}
+#glance.joint #pin:before{background:#79eddccf}
+#glance.joint #pin:after{background:var(--accent);box-shadow:0 0 0 4px #49ffdd27}
+
+
+@media(max-width:1040px){
+ #glance .intro{padding-left:var(--edge)}
+ #tryTracks{margin-left:var(--edge)}
+ #answer{font-size:clamp(14px,1.72vw,17px)}
+}
+@media(min-width:530px) and (max-height:540px) and (orientation:landscape){
+ body.simple{--toppad:52px;--footpad:30px;--edge:4.7vw}
+ .simple .top h1{font-size:18px;gap:6px}
+ .simple .top .tools button{height:34px;font-size:12px}
+ #glance .eyebrow{font-size:11px;letter-spacing:.1em}
+ #glance .eyebrow:lang(en){font-size:10px;letter-spacing:.08em}
+ #question{font-size:clamp(30px,5vw,56px);margin:10px 0}
+ #question:lang(en){margin:8px 0}
+ #answer{font-size:clamp(12px,1.8vw,16px);line-height:1.5}
+ #tryTracks,#tryTracks:lang(en){height:42px;font-size:14px;min-width:13.6em;margin-top:18px}
+ .glanceFoot{font-size:10px;bottom:10px}
+ #pin{font-size:12px;padding:.45em .8em}
+}
+@media(max-width:529px),(max-aspect-ratio:10/11) and (min-height:540px),(max-width:767px) and (min-height:540px){
+ body.simple{--toppad:clamp(60px,9vh,98px);--footpad:clamp(44px,7.6vh,86px);--edge:clamp(16px,5vw,50px);min-height:480px}
+ .simple .top{gap:4px}
+ .simple .top h1{font-size:clamp(18px,4.9vw,26px);gap:6px}
+ .simple .top .tools{gap:6px}
+ .simple .top .tools button{font-size:clamp(12px,3.22vw,15px);height:37px}
+ .simple .top #viewToggle{padding:0 12px;gap:6px}
+ .simple .top #viewToggle .i{height:16px;width:16px}
+ .simple #glance{
+   grid-template-columns:100%;grid-template-rows:auto 1fr auto;
+   background:linear-gradient(180deg,#04141ffc 0%,#04141fd9 17%,#04141f1c 42%,#04141f00 60%,#04141f70 76%,#04141ffc 95%)
+ }
+ #glance .intro{grid-area:1/1;text-align:center;padding:clamp(12px,3.6vh,48px) var(--edge) 0}
+ #glance .eyebrow,#glance .eyebrow:lang(en){justify-content:center;letter-spacing:.14em;font-size:clamp(12px,2.95vw,18px);gap:8px}
+ #glance .eyebrow:before{display:none}
+ #question{font-size:clamp(36px,10.8vw,73px);margin:clamp(8px,1.4vh,17px) 0}
+ #question:lang(en){font-size:min(8.25vw,64px);margin:clamp(10px,1.7vh,17px) 0}
+ #answer{font-size:clamp(14px,3.8vw,21px);margin:auto;max-width:100%;line-height:1.55}
+ #answer:lang(en){max-width:25em;font-size:clamp(13px,3.63vw,20px)}
+ #glance #field{grid-area:2/1}
+ #tryTracks,#tryTracks:lang(en){grid-area:3/1;justify-self:center;margin:0;width:min(82%,350px);min-width:0;height:clamp(49px,6.8vh,72px);font-size:clamp(16px,4.1vw,21px)}
+ #pin{font-size:clamp(13px,3.35vw,18px);padding:.52em .95em}
+ .glanceFoot{font-size:clamp(10px,2.6vw,14px);bottom:calc(var(--footpad) * .38)}
+ .glanceFoot span:first-child{letter-spacing:0;gap:.45em}
+ .glanceFoot span:first-child:before{width:5px;height:5px}
+}
+@media(max-height:690px) and (max-width:529px),(max-height:630px) and (max-width:767px) and (min-height:540px){
+ body.simple{--toppad:54px;--footpad:39px}
+ #glance .intro{padding-top:6px}
+ #question{font-size:34px;margin:6px 0}
+ #question:lang(en){font-size:min(8.25vw,36px);margin:5px 0}
+ #answer{font-size:14px}
+ #pin{font-size:12px}
+ .glanceFoot{bottom:10px}
+ #tryTracks,#tryTracks:lang(en){height:44px}
+}
+@media(max-width:360px){
+ body.simple{--edge:13px}
+ .simple .top #viewToggle{padding:0 10px}
+ .simple .top .tools{gap:1px}
+ .simple .top h1{font-size:17px}
+ .glanceFoot{font-size:9px}
+}
+
+
+#sr{top:0;left:0}
+.simple #motion{mix-blend-mode:screen}
+.simple #ink{opacity:0;transition:opacity .38s;mix-blend-mode:screen}
+.simple .withTracks #ink{opacity:1}
+#glance.joint #picks .new{transition-delay:.085s}
+#glance:not(.joint) #picks .old{transition-delay:.085s}
+#glance.joint #pin{transition:color .32s,border-color .32s}
+@media(max-width:339px){
+ #answer:lang(en){font-size:12.5px}
+}
+
+
+#answer{display:grid;align-items:center}
+#answer>span{grid-area:1/1}
+#glance:not(.joint) #answer span+span,#glance.joint #answer span:first-child{visibility:hidden}
+
+@media(max-width:360px){
+ .simple .top #viewToggle:lang(en){font-size:11px}
+}
 </style>
 
 </head>
-<body>
+<body class="simple">
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
+<symbol id="overview" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
 <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
 <symbol id="way" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.6"/><circle cx="19" cy="6" r="2.6"/><path d="M8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></symbol>
@@ -1044,6 +1225,7 @@ dialog::backdrop{background:#000b15ac;backdrop-filter:blur(4px)}
     <button id="copy" data-tip="复制当前情景链接" data-english="Copy scenario link"><svg class="i"><use href="#link"/></svg><span data-en="Share">分享</span></button>
     <span class="vert"></span>
     <button id="lang" aria-label="Switch to English">EN</button>
+    <button id="viewToggle"><svg class="i" aria-hidden="true"><use href="#sliders"/></svg><span>完整工作台</span></button>
     <a href="https://github.com/lucasje308-spec/squid-scope" id="repo" data-tip="查看 GitHub 展示仓库" data-english="Open GitHub showcase" target="_blank" rel="noreferrer"><svg class="i"><use href="#branch"/></svg></a>
   </div>
 </header>
@@ -1055,6 +1237,22 @@ dialog::backdrop{background:#000b15ac;backdrop-filter:blur(4px)}
       <canvas id="motion" aria-hidden="true"></canvas>
       <canvas id="ink" aria-hidden="true"></canvas>
       <div id="mapTags"></div>
+    </div>
+    <div id="glance">
+      <div class="intro">
+        <div class="eyebrow" data-en="Squid fishery monitoring">鱿钓渔场监测</div>
+        <h2 id="question">先查哪 <em>4</em> 处？</h2>
+        <p id="answer"></p>
+      </div>
+      <div id="field" aria-hidden="true">
+        <div id="picks"></div>
+        <div id="pin"><span></span><strong></strong></div>
+      </div>
+      <button id="tryTracks"><svg class="i" aria-hidden="true"><use href="#way"/></svg><span>加入渔船轨迹</span></button>
+      <div class="glanceFoot">
+        <span data-en="Real terrain · Simulated signals">真实地形 · 模拟信号</span>
+        <span>Natural Earth · NOAA ETOPO</span>
+      </div>
     </div>
     <div class="mapbar">
      <div class="float modes" role="group" aria-label="图层与区内排序" data-label="Layers and ranking within regions">
@@ -1565,8 +1763,168 @@ function readout(){
  const c=current.values[state.cell];
  put('#sr',[monthWord(state.m),mode(state.r),planWord(state.flex),active.changed+'/'+state.b,name(c),indicator(c),t('亮度','Light')+' '+c.light,'AIS '+c.ais,t('排名','Rank')+' '+c.ranks[state.r]].join(' · '));
 }
+const hasPlan=['n','m','s','r','p','q','u','c','sw','x','z','zoom','cx','cy','layer'].some(k=>par.has(k));
+let simple=!(par.get('view')==='full'||hasPlan||((par.get('df')==='1'||par.get('tour')==='1')&&par.get('v')!=='2'));
+let savedDesk=null, demoTracks=par.get('tracks')==='1', sample=null;
+const glance=$('#glance'),field=$('#field');
+function viewButton(){
+ const msg=simple?(savedDesk?t('返回工作台','Resume workspace'):t('完整工作台','Workspace')):t('简洁版','Overview');
+ put('#viewToggle span',msg);
+ $('#viewToggle use').setAttribute('href',simple?'#sliders':'#overview');
+ tip($('#viewToggle'),simple?(savedDesk?msg:t('打开完整工作台','Open workspace')):t('返回简洁版','Back to overview'));
+}
+function switchLayout(){
+ document.body.classList.toggle('simple',simple);
+ water.tabIndex=simple?-1:0;
+ water.inert=simple;
+ $('#toast').hidden=true;
+ viewButton();
+}
+function setSample(){
+ Object.assign(state,initial(),{r:demoTracks?2:0,flex:false});
+ tweaks.clear();focusBlock=-1;view.k=1;
+}
+function changeView(){
+ stop();endTour(true);
+ if(flying)endTransfer(null,true);
+ hideBubble();pointers.clear();drag=null;pinch=null;water.classList.remove('dragging');
+ if(simple){
+   if(savedDesk){
+     const en=state.en;
+     Object.assign(state,savedDesk.controls,{en});Object.assign(view,savedDesk.pose);focusBlock=savedDesk.z;
+     tweaks.clear();savedDesk.edits.forEach((v,k)=>tweaks.set(k,v));
+   }
+ }else{
+   const unedited=sample&&state.cell===sample.focus.id&&state.r===(demoTracks?2:0)&&!state.flex&&state.b===12&&
+     state.story===0&&state.m===5&&!state.manual&&!state.swipe&&!state.diff&&!tweaks.size&&view.k===1;
+   savedDesk=unedited?null:{controls:{...state},pose:{k:view.k,x:view.x,y:view.y},z:focusBlock,edits:new Map(tweaks)};
+   setSample();
+ }
+ simple=!simple;switchLayout();syncAnimation();
+ cacheID='';monthData=synthesize(state.story);compute();selectedMonth();langNew=true;
+ window.scrollTo(0,0);resize();refresh();
+}
+function sampleScene(){
+ const original=reference.ids,combined=frame[2][0].ids;
+ const area=2,order=current.orders[0][area];
+ const before=order.filter(v=>original.has(v.id)),after=order.filter(v=>combined.has(v.id));
+ const incoming=after.filter(v=>!original.has(v.id)),outgoing=before.filter(v=>!combined.has(v.id));
+ const focus=incoming[0],n=before.length;
+ state.cell=focus.id;
+ sample={focus,before,after,n,incoming,outgoing,pinAt:sample?.pinAt};
+ const on=state.r===2;
+ glance.classList.toggle('joint',on);
+ chart.classList.toggle('withTracks',on);
+ $('#question').innerHTML=t('先查哪 <em>'+n+'</em> 处？','Which <em>'+n+'</em> areas first?');
+ const lightsText=t('只看卫星灯光，<b>金框</b>标出最亮的 '+n+' 处。','<b>Gold outlines</b> mark the '+n+' brightest areas.');
+ const jointText=t((n-incoming.length)+' 处保留，<b>'+incoming.length+' 处</b>因历史船迹密集而入选。','Past vessel activity brings <b>one dimmer area</b> into the top '+n+'.');
+ $('#answer').innerHTML='<span>'+lightsText+'</span><span>'+jointText+'</span>';
+ const headline=on?t('第 '+focus.ranks[0]+' 名 → 第 '+focus.ranks[2]+' 名','#'+focus.ranks[0]+' → #'+focus.ranks[2]):t('亮度第 '+focus.ranks[0]+' 名','Light rank #'+focus.ranks[0]);
+ const status=on?t('新入选','Added'):t('未入选','Outside top '+n);
+ put('#pin span',headline);put('#pin strong',status);
+ put('#tryTracks span',on?t('只看卫星灯光','Lights only'):t('加入渔船轨迹','Add vessel tracks'));
+ $('#tryTracks use').setAttribute('href',on?'#sun':'#way');
+ put('#sr',$('#answer').children[Number(on)].textContent+' '+headline+' · '+status);
+ if(!$('#picks').childElementCount){
+   for(const v of [...before,...incoming]){
+     const item=document.createElement('i');
+     item.className=original.has(v.id)?combined.has(v.id)?'kept':'old':'new';
+     item.dataset.point=v.id;$('#picks').appendChild(item);
+   }
+ }
+}
+function detailSignals(midX,midY,unit){
+ const a=view,d=a.d;
+ const finish=ctx=>{
+   ctx.globalAlpha=1;
+   ctx.globalCompositeOperation='destination-in';
+   const fade=ctx.createRadialGradient(midX,midY,unit*1.93,midX,midY,unit*3.98);
+   fade.addColorStop(0,'#fff');fade.addColorStop(.46,'#ffffff82');fade.addColorStop(1,'#fff0');
+   ctx.fillStyle=fade;ctx.fillRect(0,0,a.w,a.h);
+   ctx.globalCompositeOperation='destination-out';
+   ctx.drawImage(shore,a.ox,a.oy,1200*a.s,750*a.s);
+   ctx.restore();
+ };
+ live.save();live.globalCompositeOperation='lighter';
+ for(const v of specks){
+   const p=screen(v);
+   if(p.x<-60||p.x>a.w+60||p.y<-60||p.y>a.h+60)continue;
+   const r=clamp(v.a*a.s*.81,2,39),power=clamp(v.alpha,0,1);
+   live.globalAlpha=power;
+   live.drawImage(pulse.canvas,p.x-r,p.y-r,r*2,r*2);
+   if(power>.18){
+     live.fillStyle='#fff5c5';live.globalAlpha=power*.93;
+     live.beginPath();live.arc(p.x,p.y,clamp(r*.074,.67/d,1.95),0,TAU);live.fill();
+   }
+ }
+ finish(live);
+ ink.save();ink.lineCap='round';ink.lineJoin='round';
+ for(const tr of routes){
+   const p=tr.p.map((v,i)=>v*a.s+(i%2?a.oy:a.ox));
+   const g=ink.createLinearGradient(p[0],p[1],p[6],p[7]);
+   for(const [k,col]of [[0,'#66cfff00'],[.21,'#60d8ffef'],[.68,'#65e1ffff'],[1,'#8fe7ff00']])g.addColorStop(k,col);
+   ink.beginPath();ink.moveTo(p[0],p[1]);ink.bezierCurveTo(...p.slice(2));
+   ink.lineWidth=clamp(tr.width*a.s*.71,.85,1.85);ink.strokeStyle=g;
+   ink.globalAlpha=tr.alpha*1.14;ink.stroke();
+   if(tr.marker){
+     const dot=screen(tr.marker);ink.globalAlpha=.92;ink.fillStyle='#acfcff';
+     ink.beginPath();ink.arc(dot.x,dot.y,clamp(1.03*a.s,1.15,2.25),0,TAU);ink.fill();
+   }
+ }
+ finish(ink);
+}
+function picture(){
+ const a=view,f=field.getBoundingClientRect(),b=chart.getBoundingClientRect();
+ const px=f.x-b.x,py=f.y-b.y;
+ const wide=f.width<a.w*.94;
+ const pinSpace=(f.height*.555-$('#pin').offsetHeight-17)/2.29;
+ const unit=Math.max(18,Math.min(f.width/(wide?5.65:4.98),f.height/(wide?6.15:5.72),pinSpace));
+ const midX=px+f.width*.5,midY=py+f.height*.445;
+ const {focus,before}=sample;
+ const top=Math.min(...before.map(c=>c.y));
+ a.s=unit/36;
+ a.ox=midX-focus.x*a.s;a.oy=midY-(top+focus.y)*.5*a.s;
+ clear(geo);clear(ink);clear(live);
+ geo.save();
+ geo.fillStyle='#061623';geo.fillRect(0,0,a.w,a.h);
+ if(mapped){
+   signals();
+   geo.imageSmoothingEnabled=true;geo.imageSmoothingQuality='high';
+   const ww=designW*a.s,hh=designH*a.s;
+   geo.drawImage(terrain,a.ox,a.oy,ww,hh);
+   const right=a.ox+ww,bottom=a.oy+hh;
+   const shade=(x1,y1,x2,y2)=>{
+     const g=geo.createLinearGradient(x1,y1,x2,y2);
+     g.addColorStop(0,'#06162300');g.addColorStop(1,'#061623');
+     geo.fillStyle=g;geo.fillRect(0,0,a.w,a.h);
+   };
+   if(a.ox>-90)shade(a.ox+90,0,a.ox,0);
+   if(a.oy>-90)shade(0,a.oy+90,0,a.oy);
+   if(right<a.w+90)shade(right-90,0,right,0);
+   if(bottom<a.h+90)shade(0,bottom-90,0,bottom);
+   detailSignals(midX,midY,unit);
+ }
+ geo.restore();
+ const side=unit*.885;
+ field.style.setProperty('--box',side+'px');
+ for(const el of $$('#picks i')){
+   const pt=screen(current.values[Number(el.dataset.point)]);
+   el.style.left=(pt.x-px)+'px';el.style.top=(pt.y-py)+'px';
+ }
+ sample.pinAt={x:screen(focus).x-px,y:screen(focus).y-py,unit,side};
+ alignPin();
+}
+function alignPin(){
+ const {x,y,unit,side}=sample.pinAt,pin=$('#pin');
+ const stem=clamp(unit*.33,11,50);
+ const offset=side*.5+stem;
+ pin.style.left=x+'px';pin.style.top=(y+offset)+'px';
+ pin.style.setProperty('--stem',(stem+(state.r===0?side*.45:0))+'px');
+}
+
 function refresh(){
- if(langNew){localize();langNew=false}
+ if(langNew){localize();viewButton();langNew=false}
+ if(simple){selectedMonth();sampleScene();renderMap();return}
  selectedMonth();matchPlans();renderSummary();renderSchedule();legend();inspector();readout();
  hideBubble();renderMap();
 }
@@ -1577,6 +1935,7 @@ const canvases=['#sea','#motion','#ink'].map(q=>$(q));
 const [geo,live,ink]=canvases.map(c=>c.getContext('2d'));
 const view={w:0,h:0,d:1,k:1,x:600,y:375,s:1,ox:0,oy:0,fit:1};
 let mapped=false, hover=-1, cacheID='', circles=[], paths=[],lastPaint=0;
+let specks=[],routes=[];
 const designW=1200,designH=750;
 const screen=c=>({x:c.x*view.s+view.ox,y:c.y*view.s+view.oy});
 const world=(x,y)=>({x:(x-view.ox)/view.s,y:(y-view.oy)/view.s});
@@ -1588,6 +1947,7 @@ function resize(){
  Object.assign(view,{w,h,d});
  const reserves=low()?98:small()?(h<=260?109:145):h<400?142:132;
  view.fit=Math.min(Math.max(w/designW,h/designH),w/1142,Math.max(.17,(h-reserves)/406));
+ if(simple){if(current&&sample)renderMap();return}
  if(current){
    if(focusBlock!==-1)positionBlock(focusBlock);
    legend();renderMap();
@@ -1691,13 +2051,14 @@ function quadratic(x0,y0,x1,y1,x2,y2,x3,y3){
 function signals(){
  const key=state.story+'-'+state.m;
  if(cacheID===key)return;
- cacheID=key;circles=[];paths=[];
+ cacheID=key;circles=[];paths=[];specks=[];routes=[];
  for(const ctx of [light,ais]){
    ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,1200,750);
    ctx.lineCap='round';ctx.lineJoin='round';ctx.globalCompositeOperation='lighter';
  }
  const s=rand(9993),m=state.m;
  const dot=(x,y,a,t)=>{
+   if(simple){specks.push({x,y,a,alpha:t});return}
    light.globalAlpha=clamp(t,0,1);
    light.drawImage(pulse.canvas,x-a,y-a,2*a,2*a);
  };
@@ -1730,8 +2091,13 @@ function signals(){
      if(peak&&strength>.52)circles.push({x,y,phase:randCell()*TAU});
    }
  }
- maskLand(light);
+ if(!simple)maskLand(light);
  const trail=(p,width,alpha,move)=>{
+   if(simple){
+     const marker=move?quadratic(...p)(.21+.56*s()):null;
+     if(p[0]>740||p[6]>740)routes.push({p,width,alpha,marker});
+     return;
+   }
    const [x,y,x1,y1,x2,y2,x3,y3]=p;
    ais.lineWidth=width;ais.strokeStyle='rgba(75,204,249,'+alpha+')';
    ais.beginPath();ais.moveTo(x,y);ais.bezierCurveTo(x1,y1,x2,y2,x3,y3);ais.stroke();
@@ -1757,7 +2123,7 @@ function signals(){
      trail(p,(.5+q()*.46),.12+.48*u,i===0&&u>.41);
    }
  }
- maskLand(ais);
+ if(!simple)maskLand(ais);
 }
 function baseMap(ctx){
  const a=view,w=a.w,h=a.h,ww=designW*a.s,hh=designH*a.s;
@@ -1845,6 +2211,7 @@ function splitDraw(ctx,draw){
 }
 function renderMap(){
  if(!view.w||!current)return;
+ if(simple){if(sample)picture();return}
  camera();clear(geo);baseMap(geo);
  if(mapped)signals();
  splitDraw(geo,r=>drawLights(geo,r));
@@ -1937,9 +2304,18 @@ function paintMovement(now){
  ctx.save();
  ctx.globalCompositeOperation='destination-out';ctx.drawImage(shore,view.ox,view.oy,1200*s,750*s);ctx.restore();
 }
+let animationID=0;
 function drawLoop(now){
- if(now-lastPaint>55&&!document.hidden&&!reduce.matches&&mapped){paintMovement(now);lastPaint=now}
- if(!reduce.matches)requestAnimationFrame(drawLoop);
+ animationID=0;
+ if(simple||reduce.matches||!mapped||document.hidden)return;
+ if(now-lastPaint>55){paintMovement(now);lastPaint=now}
+ animationID=requestAnimationFrame(drawLoop);
+}
+function syncAnimation(){
+ cancelAnimationFrame(animationID);animationID=0;
+ if(simple||!mapped)return;
+ if(reduce.matches){clear(live);return}
+ if(!document.hidden)animationID=requestAnimationFrame(drawLoop);
 }
 function hideBubble(){
  hover=-1;$('#bubble').hidden=true;water.classList.remove('inspecting');
@@ -2157,7 +2533,7 @@ function drawTransfer(ctx){
 }
 
 function shareURL(){
- const q=new URLSearchParams({v:'2',lang:state.en?'en':'zh',s:state.story,m:state.m,n:state.b,r:state.r,p:state.flex?'flex':'even',c:state.cell});
+ const q=new URLSearchParams({v:'3',view:'full',lang:state.en?'en':'zh',s:state.story,m:state.m,n:state.b,r:state.r,p:state.flex?'flex':'even',c:state.cell});
  if(state.swipe){q.set('sw','1');q.set('x',String(Math.round(100*state.split)))}
  if(state.diff)q.set('df','1');
  if(tweaks.size)q.set('u',[...tweaks.entries()].map(([id,ab])=>[id,...ab].map(n=>n.toString(36).padStart(2,'0')).join('')).join(''));
@@ -2359,6 +2735,9 @@ function bindTour(){
 
 function init(){
  scaffold();bindTour();
+ if(simple)setSample();switchLayout();
+ click('#viewToggle',changeView);
+ click('#tryTracks',()=>{demoTracks=!demoTracks;state.r=demoTracks?2:0;selectedMonth();sampleScene();alignPin()});
  $$('.badge').forEach(bindTransfer);
  $$('.area').forEach((b,z)=>b.addEventListener('click',()=>zoomRegion(z)));
  $$('[data-rank]').forEach((b,r)=>b.addEventListener('click',()=>{state.r=r;refresh()}));
@@ -2396,7 +2775,7 @@ function init(){
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  document.addEventListener('keydown',e=>{
-  if($('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
+  if(simple||$('dialog[open]')||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented)return;
   if(e.key==='Escape'){
     if(flying)endTransfer(null,true);else if(timer)stop();else if(state.swipe||state.diff){state.swipe=false;state.diff=false;refresh()}else topLevel();
     return;
@@ -2418,10 +2797,11 @@ function init(){
  window.addEventListener('resize',resize);
  const ready=Promise.all([terrain.decode(),shore.decode()]).then(()=>{
    mapped=true;renderMap();chart.setAttribute('data-ready','true');
-   if(par.get('tour')==='1'&&!document.hidden)startTour();
-   if(!reduce.matches)requestAnimationFrame(drawLoop);
+   if(!simple&&par.get('tour')==='1'&&!document.hidden)startTour();
+   syncAnimation();
  }).catch(()=>{toast(t('底图加载失败，检查地图文件后刷新','Map could not load. Check the map assets and refresh.'),10000)});
- reduce.addEventListener('change',()=>{if(reduce.matches)clear(live);else requestAnimationFrame(drawLoop)});
+ reduce.addEventListener('change',syncAnimation);
+ document.addEventListener('visibilitychange',syncAnimation);
 }
 init();
 })();</script>
