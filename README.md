@@ -1,29 +1,22 @@
 # SquidScope · 夜海图谱
 
-**[打开交互网站](https://lucasje308-spec.github.io/squid-scope/)　·　[Open in English](https://lucasje308-spec.github.io/squid-scope/?lang=en)　·　[直接进入推演](https://lucasje308-spec.github.io/squid-scope/#lab)**
+**[打开复核工作台](https://lucasje308-spec.github.io/squid-scope/?v=2)　·　[一键演示](https://lucasje308-spec.github.io/squid-scope/?v=2&tour=1&df=1)　·　[English demo](https://lucasje308-spec.github.io/squid-scope/?v=2&lang=en&tour=1&df=1)**
 
-[![虚构海湾的夜光与历史活动图层，点击进入网站](assets/preview.png)](https://lucasje308-spec.github.io/squid-scope/)
+[![真实的西北太平洋地形，叠加模拟灯光和示意轨迹。点击试用交互地图。](assets/preview.png)](https://lucasje308-spec.github.io/squid-scope/?v=2&df=1&tour=1)
 
-## 夜海之上，先看哪里？
+同样的复核名额，改变海格排序和跨区排期，会把注意力移到哪里？
 
-卫星看见的亮点有时来自岸边，过去有作业的海域今天也可能很暗。面对有限的复核名额，我们研究两个相互关联的问题。每片海里，哪些海格值得先查？跨越海区和月份，这些名额又该怎样分？
+- **[改信号](https://lucasje308-spec.github.io/squid-scope/?v=2&z=1)**　点海格，拖动金色灯光和蓝色历史 AIS 滑条，观察区内排名和入选范围。
+- **[调名额](https://lucasje308-spec.github.io/squid-scope/?v=2&m=5)**　把 B 标签拖到 A，或用加减号。另一个月会反向调整，保证每月总量和各区全年总量不变。
+- **[同图对照](https://lucasje308-spec.github.io/squid-scope/?v=2&sw=1)**　移动卷帘，或点对照表中的任一方案。换查格数是相对灯光均分方案新纳入的海格数。紫色箭头表示同区替换，青色虚线表示跨区替换。箭头仅连接清单中被替换的海格。
+- **演示和分享**　拖动底部月份或播放全年，复制当前方案的链接，或导出带模拟标识的 PNG。桌面端可用 1、2、3 切换排序，C 开关卷帘，D 开关差异，Esc 退出。选中区域标签后，按 Shift 与另一区字母可转移一个名额。
 
-1. **[辨认两种线索](https://lucasje308-spec.github.io/squid-scope/#signal)**　切换灯光、历史 AIS 和叠加视图，点选海上的 A、B、C。
-2. **[看懂系统](https://lucasje308-spec.github.io/squid-scope/#system)**　从联合建模到跨区排期，查看两种排序与两套排期如何构成四组比较。
-3. **[完成一次虚构推演](https://lucasje308-spec.github.io/squid-scope/#lab)**　每月分配六个名额。翻牌后保持自己的选择，换一套底牌，观察结论会不会变。你可以复制当前情景的链接，也可以保存附有教学标识的推演卡。
+### Real geography, simulated signals
 
-**公开范围**　所有地点、光点、航迹、排序和星标均为虚构示例。星数仅用于讲解比较方法。仓库仅含展示网页、原创插图和本说明，不含实测数据、研究结果数值、分析与模型代码、权重、论文或论文原图。页面不接入船舶定位或在线模型。
+The map links ranking within regions to scheduling across regions. [Adjust the signals](https://lucasje308-spec.github.io/squid-scope/?v=2&lang=en&z=1), move a review slot between tags, then [compare plans on the same map](https://lucasje308-spec.github.io/squid-scope/?v=2&lang=en&sw=1). Each transfer is balanced in another month. Counts describe substitutions relative to a lights-only ranking with even quotas.
 
-## Where should reviewers look first?
+**Scope** · The site is a teaching demonstration. All lights, tracks, candidate cells, schedules and scores are synthetic. Neither the paper's experiments nor its code, models or unpublished figures are included. No live vessel feed or prediction service is connected. All interactions stay in the browser.
 
-Explore how satellite night lights and past AIS activity might guide the review of squid fishing grounds. A ranking orders cells within a region. A schedule decides how far down each list to go under a fixed budget.
+**公开范围**　底图展示真实地形。海格、信号、排序和排期均为演示示例，不能用作实际作业建议。公开仓库只含交互网页、标志、预览图和说明。下载后直接打开 `index.html` 即可离线操作。
 
-[Compare the signals](https://lucasje308-spec.github.io/squid-scope/?lang=en#signal), [explore the research design](https://lucasje308-spec.github.io/squid-scope/?lang=en#system) or [try the exercise](https://lucasje308-spec.github.io/squid-scope/?lang=en#lab). Reveal the stars, switch the fictional answer key and see why a change of schedule can matter differently for two rankings.
-
-**Publication scope**　All locations, lights, traces, orders and stars are illustrative. The site contains only a web presentation, original illustrations and this guide. It includes no observations, empirical performance figures, research code, model weights or manuscript materials. The game does not run a trained model. Its scores have no interpretation as catch, savings or enforcement outcomes.
-
-## 离线查看 · Offline
-
-下载仓库 ZIP，解压后在现代浏览器中打开 **index.html**。保留旁边的 **assets** 文件夹即可。
-
-Download the repository ZIP, extract it and open **index.html** with **assets** alongside it. No installation, account or data service is required.
+**Map credits** · Made with [Natural Earth 1:10m land](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/). Relief rendered from NOAA National Centers for Environmental Information, [ETOPO 2022 15 Arc-Second Global Relief Model](https://doi.org/10.25921/fd45-gt74), accessed 14 December 2026. Only the shaded basemap and coastal mask are embedded in the page.
