@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O29/BYuX0+HSFGxXmz5Iio0lAgw3nLbHIiYcQ1oHrNg='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07141e">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="在一片虚构的夜海上，切换灯光和历史 AIS 示意图层，亲手比较鱿钓渔业复核中的空间排序与名额排期。全程使用虚构情境。">
+<title>SquidScope · 夜海图谱</title>
+<meta property="og:site_name" content="SquidScope">
+<meta property="og:title" content="SquidScope · 夜海图谱">
+<meta property="og:description" content="Explore how two signals, local ranking and a limited review budget fit together. A fictional, bilingual walkthrough of squid fisheries monitoring.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lucasje308-spec.github.io/squid-scope/">
+<meta property="og:image" content="https://lucasje308-spec.github.io/squid-scope/assets/preview.png">
+<meta property="og:image:alt" content="SquidScope. Illustrated night lights and turquoise traces over an imaginary sea.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/isles.webp" as="image" type="image/webp">
+<link rel="preload" href="assets/glow.webp" as="image" type="image/webp">
+<style>
+/* SquidScope. Presentation only. */
+:root{
+ --ink:#081723;--night:#06111b;--deep:#091c28;--mist:#a9bac3;--hair:rgba(190,222,234,.21);
+ --paper:#f3f4ef;--bone:#f4f8f7;--gold:#ffc372;--mint:#70e2cf;--green:#116756;--edge:#cad4d1;
+ --gutter:clamp(30px,6.4vw,128px);--mast:78px;--wide:1470px;
+ --font:"Inter","Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+ --mono:"SFMono-Regular","Cascadia Mono","Roboto Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--mast);background:var(--night)}
+body{margin:0;font:16px/1.6 var(--font);background:var(--night);color:var(--bone);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body,button,a{touch-action:manipulation}
+body.lock{overflow:hidden}
+a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;background:none;border:0;padding:0;font:inherit;line-height:1.35}
+button:disabled{opacity:.35;cursor:default}
+button,a,summary{outline-offset:5px}
+:focus-visible{outline:3px solid #33baa6}
+[data-pin]:focus-visible{outline-color:white}
+figure,h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.18;font-weight:600}
+h1,h2,h3,p,summary,button{word-break:normal;overflow-wrap:break-word}
+img,svg{display:block}
+button svg,a svg{pointer-events:none}
+.hide,[hidden]{display:none!important}
+.sr,.skip:not(:focus),.definitions{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
+.skip:focus{position:fixed;top:8px;left:16px;background:var(--bone);color:var(--ink);z-index:99;padding:1em}
+::selection{background:#83e3d4;color:#04241e}
+.frame{width:min(var(--wide),100% - 2 * var(--gutter));margin-inline:auto;position:relative}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ne{transform:rotate(-45deg)}.se{transform:rotate(45deg)}.down{transform:rotate(90deg)}.up{transform:rotate(-90deg)}.left{transform:rotate(180deg)}
+.amber{color:var(--gold)}.aqua{color:var(--mint)}
+.circle{display:inline-grid;place-items:center;border:1px solid var(--hair);border-radius:50%;width:40px;height:40px;transition:background .2s,color .2s,border-color .2s;flex:none}
+.circle:hover{border-color:var(--mint);color:var(--mint);background:#8deed70c}
+#mast{height:var(--mast);position:sticky;top:0;z-index:15;background:rgba(5,16,26,.94);border-bottom:1px solid #c8eff017;backdrop-filter:blur(18px)}
+.mastInner,.end,.brand,.git,#nav,#lang,.cta,.under,.primary,.console,.keyMap,.keyMap>span,.floating,.fiction,.mapActions,.readingText,.switch,.switch button,.eyebrow,.indexLabel,.part button,figcaption,.figureTop,figcaption>span,.labIntro,.commands,.commands button,.smallLabel,.rowHead,.steps,.boardKey,.boardKey>div,.boardKey>div>span,.deck,.resultHead,.dTop,footer .frame{display:flex;align-items:center}
+.mastInner{justify-content:space-between;height:100%;gap:18px}
+.brand{gap:10px;white-space:nowrap}
+.brand img{width:39px;height:39px;margin-left:-5px}
+.brand b{font-size:22px;letter-spacing:-.82px;line-height:1.2;font-weight:650}
+.brand>span{color:#aabec7;font-size:14px;font-weight:500;letter-spacing:.12em;border-left:1px solid var(--hair);line-height:1.24;padding-left:16px;margin-left:6px}
+:lang(en) .brand>span{letter-spacing:.02em}
+#nav{gap:clamp(20px,3.15vw,55px);height:100%}
+#nav a{height:100%;display:grid;place-items:center;position:relative;color:#b8c6cb;font-size:14px;font-weight:500;white-space:nowrap;letter-spacing:.03em}
+#nav a:after{content:"";position:absolute;height:2px;background:var(--gold);width:100%;bottom:-1px;transform:scaleX(0);transition:.24s}
+#nav a.active,#nav a:hover,.end button:hover,.under:hover{color:white}
+#nav a.active:after{transform:scaleX(1)}
+.end{gap:25px}
+.git{gap:5px;font-size:14px;font-weight:500}
+.git .ic{width:16px;height:16px}
+.git:hover,.commands button:hover{color:var(--gold)}
+#lang{font-size:13px;gap:7px;min-height:42px;color:#a5b6c0}
+html[lang="en"] #lang span:last-child,html[lang="zh-Hans"] #lang span:first-child{color:var(--bone);font-weight:650}
+#lang i{font-style:normal;color:#5f7683}
+#burger{display:none}
+#signal{position:relative;overflow:hidden;isolation:isolate;background:#040f1a;--heroH:max(670px,min(939px,100svh - var(--mast)))}
+#sea{position:absolute;inset:0;overflow:hidden;background:#050f19;isolation:isolate}
+.plate{position:absolute;top:50%;left:67%;width:max(94%,1.36 * var(--heroH));aspect-ratio:1/.72;transform:translate(-54.7%,-49%);isolation:isolate;pointer-events:none}
+.plate img,#voyages,.mesh,.pins{position:absolute;inset:0;width:100%;height:100%}
+.lights{mix-blend-mode:screen}
+#voyages,.lights{transition:opacity .55s ease}
+#signal[data-layer="tracks"] .lights,#signal[data-layer="lights"] #voyages{opacity:0}
+#signal[data-layer="tracks"] .keyMap>span:first-child,#signal[data-layer="lights"] .keyMap>span:last-child{display:none}
+.mesh{opacity:.13;mask-image:linear-gradient(90deg,transparent 10%,#000 55%,#0009);background-size:7% 9.722%;background-position:48% 49%;background-image:linear-gradient(to right,#9ed9d788 1px,transparent 1px),linear-gradient(to bottom,#9ed9d788 1px,transparent 1px)}
+.pins{z-index:4}
+#sea:before,#sea:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
+#sea:before{background:linear-gradient(90deg,#050f19 0%,rgba(5,15,25,.995) 14%,rgba(5,15,25,.87) 29%,rgba(5,15,25,.32) 46%,transparent 61%)}
+#sea:after{background:linear-gradient(180deg,#06121d50 0%,transparent 18%,transparent 66%,#050f1977 79%,#050f19 99%)}
+.intro{min-height:var(--heroH);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.intro button,.intro a,.intro .copy,.console{pointer-events:auto}
+.copy{margin-block:auto;width:43%;padding:55px 0 35px;z-index:1}
+.eyebrow{font-size:14px;letter-spacing:.16em;color:var(--gold);font-weight:500;gap:14px;margin-bottom:clamp(20px,3vh,36px)}
+.eyebrow i,.indexLabel i{display:block;width:32px;height:1.5px;background:currentColor}
+.eyebrow:lang(en){text-transform:uppercase;font-size:12px;letter-spacing:.13em}
+h1{font-size:clamp(61px,6vw,108px);font-weight:600;letter-spacing:-.035em;line-height:1.16}
+h1:lang(en){font-family:Georgia,"Times New Roman",serif;font-size:clamp(57px,5.55vw,94px);letter-spacing:-.055em;font-weight:400;line-height:1.065}
+h1:lang(en) span:last-of-type{font-style:italic;color:#ffdaa1}
+.copy p{font-size:clamp(16px,1.22vw,21px);line-height:1.86;max-width:26em;color:#c1cdd5;margin-top:clamp(23px,3.45vh,38px);letter-spacing:.025em;text-wrap:pretty}
+.copy p:lang(en){letter-spacing:normal;line-height:1.65;max-width:25em}
+.cta{gap:34px;margin-top:clamp(30px,4.5vh,52px)}
+.primary{background:var(--gold);color:#13212c;padding:0 24px;border-radius:5px;min-height:54px;gap:26px;justify-content:center;font-size:15px;font-weight:650;transition:.22s}
+.primary:hover{background:#ffd291;box-shadow:0 4px 28px #ffb74f24;transform:translateY(-2px)}
+.under{gap:9px;color:#d8e5e9;font-size:15px}
+.under svg{width:17px;transition:transform .2s}
+.under:hover .down{transform:translateY(3px) rotate(90deg)}
+.floating{position:absolute;gap:17px;top:32px;right:0;z-index:1;pointer-events:auto}
+.fiction,.keyMap{gap:9px;font-size:12.5px;letter-spacing:.04em;font-weight:500;color:#f1f6f6;text-shadow:0 1px 7px #010b14,0 1px 16px #010b14}
+.fiction i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px #ffc66db3}
+#motion{background:#08192588;border-color:#9fced660;width:36px;height:36px}
+#motion .ic{width:16px;height:16px;stroke-width:2.3}
+.keyMap{position:absolute;right:max(var(--gutter),(100% - var(--wide))/2);bottom:calc(94px + clamp(25px,4.7vh,57px));gap:21px;z-index:3;font-weight:400;color:#d3e2e8}
+.keyMap>span,.boardKey>div>span{gap:9px}
+.glint{width:7px;height:7px;border-radius:50%;display:inline-block;background:#fff3c6;box-shadow:0 0 4px 2px #f6a740,0 0 11px 3px #ff9f3388}
+.trail{width:20px;height:2px;background:linear-gradient(90deg,transparent,#67e7cf);display:inline-block;position:relative}
+.trail:after{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint);position:absolute;right:-1px;top:-1.5px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:50px;height:50px;display:grid;place-items:center;border-radius:50%;pointer-events:auto}
+.pin i{position:relative;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#061823db;border:1.4px solid #c9d9dd;color:white;font:600 14px var(--mono);transition:all .25s;box-shadow:0 0 0 5px #06141e4d}
+.pin i:before{content:"";position:absolute;inset:-10px;border:1px solid #ffe6b8a6;border-radius:50%;opacity:0}
+.pin[aria-pressed="true"] i,.pin:hover i{color:var(--ink);background:var(--gold);border-color:var(--gold)}
+.pin[aria-pressed="true"] i:before{opacity:1;animation:radar 3.4s ease-out infinite}
+@keyframes radar{0%,100%{transform:scale(.9);opacity:.66}52%{transform:scale(1.28);opacity:.18}}
+.pin span{display:block;position:absolute;font-size:13px;color:white;letter-spacing:.05em;white-space:nowrap;left:calc(50% + 36px);top:calc(50% + 34px);border-top:1px solid #9fc5d5ae;padding:4px 2px 0;font-weight:500;text-shadow:0 1px 6px black,0 1px 12px black}
+.pin[aria-pressed="true"] span{color:#ffdfb1;border-color:var(--gold)}
+.pin span:before{content:"";position:absolute;right:100%;top:-1px;width:30px;height:1px;background:#c0dbe9b8;transform-origin:right center;transform:rotate(45deg)}
+.pin[aria-pressed="true"] span:before{background:var(--gold)}
+.p0{left:54.1%;top:46.3%}.p1{left:77.4%;top:29.6%}.p2{left:66.3%;top:64%}
+.p0 span,.p1 span{left:auto;right:calc(50% + 37px);top:auto;bottom:calc(50% + 35px);border-top:0;border-bottom:1px solid #aac8d3b8;padding:0 2px 4px}
+.p0 span:before,.p1 span:before{right:auto;left:100%;top:auto;bottom:-1px;transform-origin:left center}
+.p1 span{bottom:calc(50% + 20px);right:calc(50% + 43px)}
+.p1 span:before{transform:rotate(24deg);width:25px}
+.console{position:relative;z-index:3;justify-content:space-between;gap:4%;border-top:1px solid #849eaa4f;padding:clamp(20px,3.35vh,40px) 0 clamp(24px,4vh,50px)}
+.mapActions{gap:clamp(14px,2vw,32px);flex:none}
+.mono,.tag{font-size:12px;letter-spacing:.1em;color:#bacbd1}
+.mono:lang(en),.tag:lang(en){letter-spacing:.05em}
+.switch{background:#07151f;border:1px solid #9bb6be40;padding:4px;gap:3px;border-radius:7px}
+.switch button{min-height:40px;padding:0 clamp(14px,1.25vw,24px);justify-content:center;color:#bbccd3;font-size:14px;letter-spacing:.01em;gap:9px;white-space:nowrap;border-radius:4px;transition:background .2s,color .2s}
+.switch .ic{width:18px;height:18px}
+.switch button:hover,.steps button:hover{color:white;background:#d1e9f210}
+.switch button[aria-pressed=true]{color:#edfffa;background:#203947;box-shadow:0 1px 5px #0001;font-weight:600}
+.readingText{width:min(55%,706px);justify-content:space-between;gap:18px;padding-left:3.4%;border-left:1px solid var(--hair)}
+.readingText>div{flex:1}
+#spotCode{display:grid;place-items:center;border-radius:50%;color:var(--gold);border:1px solid #f6bc638c;width:30px;height:30px;flex:none;font:600 14px var(--mono)}
+#spotTitle{display:block;font-size:15px;font-weight:600;letter-spacing:.015em}
+#spotNote{display:block;font-size:13px;color:#b3c5cf;line-height:1.65;margin-top:2px;text-wrap:pretty}
+.motionOff *,.motionOff *:before{animation-play-state:paused!important}
+noscript p{position:absolute;bottom:0;left:10px;background:var(--ink);color:var(--bone)}
+
+.sheet{background:var(--paper);color:var(--ink);--hair:#b7c7c6}
+.whiteFrame,#lab>.frame{padding-block:clamp(68px,7.4vw,138px)}
+.indexLabel{gap:15px;color:var(--green);font-size:14px;letter-spacing:.08em;margin-bottom:clamp(30px,3.25vw,58px)}
+.indexLabel>span:first-child{font:500 15px var(--mono);letter-spacing:normal}
+.indexLabel i{width:38px;opacity:.6}
+.indexLabel b{font-weight:600}
+.indexLabel b:lang(en){font-size:13px;text-transform:uppercase;letter-spacing:.12em}
+.feature,.notes{display:grid;grid-template-columns:.86fr 1.14fr;align-items:center;gap:clamp(46px,7vw,135px)}
+h2{font-size:clamp(38px,3.8vw,68px);letter-spacing:-.04em;line-height:1.27}
+h2:lang(en){font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.08;letter-spacing:-.052em}
+.lead{font-size:clamp(16px,1.14vw,21px);line-height:1.91;letter-spacing:.008em;color:#405660;margin-top:22px;text-wrap:pretty}
+.lead:lang(en){line-height:1.7;letter-spacing:normal}
+.chapters{margin-top:32px}
+.part,details{border-top:1px solid var(--edge)}
+.part:last-child,details:last-child{border-bottom:1px solid var(--edge)}
+.part h3{font-size:clamp(17px,1.27vw,21px)}
+.part button{width:100%;gap:23px;text-align:left;min-height:67px;font-weight:600}
+.part button span{font:normal 13px var(--mono);color:#647c82}
+.part button em{font-style:normal;flex:1}
+.part button i,summary:after{position:relative;width:17px;height:17px;display:inline-block;flex-shrink:0}
+.part button i,summary:after{content:"";background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.part button[aria-expanded=true] i,details[open] summary:after{background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat}
+.part button:is([aria-expanded=true],:hover),summary:hover,details[open] summary,.part button[aria-expanded=true] span{color:var(--green)}
+.part p,details p{font-size:15px;color:#435c63;line-height:1.9;max-width:50em;text-wrap:pretty}
+.part p{padding:0 18px 24px 39px}
+.part p:lang(en),details p:lang(en){line-height:1.65}
+#diagram{position:relative;border:1px solid #b8cfc85d;background:#e6ece6;border-radius:8px;overflow:hidden}
+.figureTop,figcaption{justify-content:space-between;gap:16px;padding:20px 28px;position:relative;z-index:1}
+.figureTop b{font-size:15px;font-weight:600}
+#plateCount{font:13px var(--mono);color:#4b686e}
+figcaption{padding-block:10px 20px;color:#4c6969;font-size:13px}
+figcaption>span{gap:9px}
+.sheet .circle:hover{color:white;background:var(--green);border-color:var(--green)}
+#diagramContent{background-image:radial-gradient(#6c8b811f .92px,transparent 1px);background-size:16px 16px;position:relative}
+#diagramContent>svg{width:100%;height:auto;aspect-ratio:610/457;max-height:530px;margin:auto}
+.plateShow{animation:showLine .48s ease-out}
+@keyframes showLine{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.notes{align-items:start}
+.notes .lead{max-width:25em}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-size:clamp(17px,1.3vw,22px);font-weight:600;cursor:pointer;line-height:1.5}
+summary::-webkit-details-marker{display:none}
+details p{padding:0 40px 24px 0}
+footer .frame{justify-content:space-between;gap:27px;padding:44px 0}
+footer .frame>span{color:#a8c0c8;font-size:14px;margin-right:auto}
+footer .brand b{font-size:20px}
+
+#lab{background:#081723;--hair:rgba(170,202,214,.2)}
+#lab .indexLabel{color:var(--gold);margin-bottom:26px;flex-wrap:wrap}
+.tag{border:1px solid #ffcc844d;border-radius:3px;color:#ffce8f;padding:4px 10px;font-size:12px;font-weight:500;line-height:1.6;white-space:nowrap;margin-left:12px}
+.labIntro{justify-content:space-between;gap:28px;margin-bottom:34px;align-items:end}
+#lab .lead{color:#b5c8d1;margin-top:13px;max-width:53em}
+.commands{gap:23px;flex:none}
+.commands button{gap:8px;font-size:14px;color:#cedeeb;min-height:40px}
+.commands .ic{height:18px;width:18px}
+#desk{border-radius:8px;border:1px solid var(--hair);overflow:hidden;background:#0e2331}
+.controls{display:grid;grid-template-columns:1fr 1fr .75fr;gap:clamp(14px,2vw,34px);padding:29px clamp(20px,2.4vw,43px) 28px;border-bottom:1px solid var(--hair)}
+.smallLabel{gap:9px;font-size:15px;letter-spacing:.03em;margin:0 0 14px}
+.smallLabel span{font:500 13px var(--mono);color:var(--gold);border:1px solid #d4aa6f70;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.smallLabel b{font-weight:600}
+.controls .switch button{flex:1;padding:0 7px}
+.controls .switch button[aria-pressed=true],#reference button[aria-pressed=true]{color:var(--mint);background:#163d45}
+#reveal{padding:0 10px;gap:12px;min-height:50px;width:100%;font-size:15px}
+#reveal[aria-expanded=true]{border:1px solid #c0ded361;color:#eafff7;background:#1c3940}
+#reveal[aria-expanded=true] .ic:last-child,#budget[aria-expanded=true] .ic{transform:rotate(-90deg)}
+.board{background:#0a1b28;padding:0 clamp(20px,2.4vw,43px);position:relative}
+.rowHead{justify-content:space-between;gap:14px;padding:18px 0 24px;min-height:84px}
+.steps{gap:5px}
+.steps button{padding:0 14px;height:39px;color:#9cb4c0;border-radius:4px;font-size:14px}
+.steps button[aria-pressed=true]{color:#f8fbfd;background:#253e4d}
+.monthRead{font-size:14px;color:var(--mint);font-variant-numeric:tabular-nums}
+#areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.2vw,57px)}
+.area{min-width:0;position:relative}
+.area+.area:before{content:"";width:1px;position:absolute;top:2px;bottom:3px;left:max(-28px,-1.6vw);background:#b6d7df20}
+.areaHead,.adjust,.underCards,.tally,#budget,#captionbar,#inspect{display:flex;align-items:center}
+.areaHead,.underCards,#captionbar{justify-content:space-between}
+.areaHead{margin-bottom:15px}
+.areaHead h3{font-size:21px;font-weight:600;letter-spacing:.025em}
+.adjust{font-size:17px;gap:12px}
+.adjust span{font:600 17px var(--mono);min-width:17px;text-align:center}
+.adjust button{border:1px solid #93b3c25c;border-radius:50%;width:34px;height:34px;color:#c5e6ee;font-size:21px;line-height:1;display:grid;place-items:center}
+.adjust button:enabled:hover{color:var(--mint);border-color:var(--mint)}
+.pieces{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.cell{position:relative;display:grid;place-items:center;aspect-ratio:1.29;border-radius:4px;border:1px solid #45627388;overflow:hidden;isolation:isolate;background:#061521}
+.cell:before{content:"";position:absolute;inset:0;background:linear-gradient(#0413222b,#0413225c),url(assets/isles.webp) var(--x) var(--y)/440% auto;opacity:.85;z-index:-1}
+.cell.picked{border-color:#81efda;box-shadow:inset 0 0 0 .7px #7ef1d7;background:#123c44}
+.cell.picked:before{opacity:.64}
+.cell b{position:absolute;top:2px;left:2px;min-width:19px;height:19px;background:#84ead6;color:#062924;font:600 12px var(--mono);display:grid;place-items:center;border-radius:2px}
+.cell svg{height:100%;width:100%;position:absolute;inset:0}
+.cell.hasStar svg{opacity:.41}
+.cell[aria-pressed=true]{outline:2px solid #ffd085;outline-offset:2px;z-index:1}
+.cell:hover{border-color:var(--gold);transform:scale(1.035);z-index:2}
+.cardStar{position:absolute;color:#aebdc1;font-size:clamp(21px,2.05vw,37px);text-shadow:0 1px 6px #000;line-height:1}
+.picked .cardStar,.star{color:var(--gold);text-shadow:0 0 11px #f1a24e79}
+.picked .cardStar{transform:translate(9%,7%)}
+.underCards{margin-top:13px;font-size:13px;color:#a8bec9}
+.tally{gap:4px}
+.tally i{height:5px;width:18px;border-radius:1px;background:#274454}
+.tally i.used{background:#74dbc9}
+.boardKey{justify-content:space-between;gap:18px;padding-top:19px;margin-top:24px;border-top:1px solid var(--hair);font-size:13px;color:#b4c7cf}
+.boardKey>div{gap:clamp(18px,2.3vw,40px);flex-wrap:wrap}
+.selected{width:14px;height:14px;display:inline-block;border:1.5px solid var(--mint);border-radius:2px;background:#1b3e43}
+.star{font:20px/1 var(--font)}
+#budget{gap:6px;color:#d4e7ed;min-height:37px;white-space:nowrap}
+#budget svg{width:15px;height:15px}
+#budget:hover{color:var(--mint)}
+#captionbar{min-height:57px;padding:9px 0 16px;color:#9fb9c6;font-size:14px}
+#inspect{gap:7px 21px;flex-wrap:wrap}
+#inspect strong{color:#f2f6f9}
+#inspect .current{color:var(--gold)}
+#inspectReset{width:32px;height:32px;flex:none;display:grid;place-items:center}
+#ledger{display:grid;align-items:center;gap:48px;grid-template-columns:1.2fr .8fr;background:#142e3b;padding:17px 24px;border-radius:6px;margin-top:17px}
+table{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed;font-variant-numeric:tabular-nums}
+#ledger table{color:#c9dce4;font-size:14px}
+td,th{padding:6px 7px}
+td{font-family:var(--mono)}
+#ledger th,#ledger tfoot td,#ledger td:last-child{font-family:var(--font);font-weight:550}
+#ledger thead{border-bottom:1px solid var(--hair)}
+#ledger tfoot{border-top:1px solid var(--hair)}
+#ledger .thisRow{background:#5df7da18;color:#a4fff0}
+#ledger p{font-size:14px;line-height:1.8;color:#bfd5dd}
+.deck{padding:15px clamp(20px,2.4vw,43px);border-top:1px solid var(--hair);gap:20px;font-size:14px}
+.deck>strong{font-weight:500}
+.deck small{margin-left:auto;color:#afc4cc;font-size:13px}
+#compare{margin-top:35px;padding:33px clamp(20px,2.4vw,43px) 26px;background:#0d2932;border:1px solid #39797588;border-radius:8px;outline:none;scroll-margin-top:24px}
+.resultHead{justify-content:space-between;gap:14px;margin-bottom:25px}
+.resultHead .tag{margin-left:0}
+.resultGrid{display:grid;grid-template-columns:.85fr 1.15fr;gap:6%;align-items:center}
+.resultGrid h3{font-size:clamp(25px,2.15vw,40px);line-height:1.35;font-weight:600;letter-spacing:-.03em}
+.resultGrid p{margin:13px 0 24px;line-height:1.85;color:#bfd6db;font-size:16px}
+#reference{width:fit-content}
+#matrix caption{text-align:left;color:#c2dbdc;font-size:14px;padding:0 0 11px}
+#matrix th{font-weight:500;font-size:15px}
+#matrix td,#matrix th{padding:12px 8px;border-block:1px solid var(--hair)}
+#matrix td{font-size:18px;color:#f2fbfb}
+#matrix td.chosen{background:#99f5e614}
+#matrix thead th{font-size:14px;color:#9bccce}
+#matrix th:first-child{text-align:left;padding-left:0}
+#matrix td:last-child{color:var(--mint)}
+#matrix tbody tr:last-child .sparkbar i{background:var(--mint)}
+.sparkbar{display:block;height:3px;background:#ffffff1f;width:78%;margin:6px auto 0}
+.sparkbar i{display:block;height:100%;background:#bed4d7}
+.equation{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:#b5d0d2;font-size:14px;margin-top:15px}
+.equation b{font:500 clamp(15px,1.4vw,22px) var(--mono);color:#e5f5f4}
+.equation strong{color:var(--gold)}
+#interpret{padding-top:18px;margin-top:26px;font-size:14px;color:#bed5da;border-top:1px solid var(--hair)}
+#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);z-index:32;background:#effff4;box-shadow:0 5px 24px #0004;color:#122a31;border-radius:4px;padding:12px 24px;font-size:15px}
+dialog{background:#f6f7f2;color:var(--ink);width:min(560px,92vw);border:none;border-radius:12px;padding:34px 38px;max-height:85svh;--hair:#94b2bc}
+dialog::backdrop{background:#00111ac7;backdrop-filter:blur(5px)}
+.dTop{justify-content:space-between;gap:14px}
+.dTop .circle:hover{color:var(--green);border-color:var(--green)}
+dialog h2{font-size:29px}dialog ol{padding-left:21px;margin-block:26px}
+dialog li{margin:15px 0;line-height:1.8;font-size:16px;color:#354e5a}
+dialog li::marker{font-weight:600;color:var(--green)}
+dialog .primary{width:100%}
+
+@media(min-width:1800px){
+  .plate{width:min(92%,2170px);left:calc(50% + 270px)}
+  #sea:before{background:linear-gradient(90deg,#050f19 calc(50% - 770px),#050f19e8 calc(50% - 463px),#050f1900 calc(50% + 90px))}
+  #sea:after{box-shadow:inset -80px 0 116px #050f19}
+}
+@media(min-width:1001px) and (max-height:790px){
+  :root{--mast:68px}
+  #signal{--heroH:max(604px,100svh - var(--mast))}
+  .plate{width:max(87%,1.23 * var(--heroH));transform:translate(-53%,-47%)}
+  .floating{top:20px}
+  .console{padding:20px 0}
+  .keyMap{bottom:111px}
+  .copy{padding:34px 0 25px}
+  h1{font-size:clamp(55px,min(5.6vw,10vh),87px)}
+  h1:lang(en){font-size:clamp(54px,min(5.15vw,9.8vh),84px)}
+  .copy p{font-size:16px;margin-top:19px}
+  .cta{margin-top:26px}
+  .eyebrow{margin-bottom:18px}
+  .p2 span{top:calc(50% + 10px);left:calc(50% + 44px)}
+  .p2 span:before{transform:rotate(13deg);width:24px}
+  #lab>.frame,.whiteFrame{padding-block:68px}
+  .indexLabel{margin-bottom:27px}
+  #lab .indexLabel{margin-bottom:14px}
+  .labIntro{margin-bottom:22px}
+  .controls{padding-block:20px}
+  .rowHead{min-height:64px;padding:13px 0 15px}
+  .boardKey{margin-top:16px;padding-top:10px}
+  .deck{padding-block:10px}
+  .areaHead{margin-bottom:10px}
+  .cell{aspect-ratio:1.44}
+  #captionbar{min-height:45px}
+}
+@media(max-width:1150px){
+  :root{--gutter:5vw;--mast:68px}
+  .brand>span{display:none}
+  .end{gap:20px}
+  .copy{width:45%}
+  h1{font-size:clamp(50px,6.2vw,68px)}
+  h1:lang(en){font-size:clamp(51px,5.6vw,64px)}
+  .copy p{font-size:16px}
+  .console .mono{display:none}
+  .readingText{padding-left:2.6%;gap:13px}
+  .feature,.notes{gap:4vw;grid-template-columns:.94fr 1.06fr}
+  .controls{grid-template-columns:1fr 1fr .79fr;gap:17px}
+  .controls .switch button{font-size:13px}
+  #reveal{font-size:14px;gap:9px}
+  #reveal .ic:last-child{display:none}
+  .adjust{gap:8px}
+  .part p{font-size:14px}
+  .figureTop,figcaption{padding-inline:20px}
+}
+@media(max-width:1000px) and (min-width:761px){
+  #signal{--heroH:max(655px,min(78svh,780px))}
+  .plate{width:106%;left:66.5%;transform:translate(-54.7%,-49%)}
+  #sea:after{box-shadow:inset 0 70px 70px #050f19,inset 0 -105px 88px #050f19}
+  .mapActions .switch button{padding:0 13px;font-size:13px;gap:6px}
+  .readingText{flex:auto}
+  #spotCode{display:none}
+  .console{gap:23px}
+  .keyMap{bottom:128px}
+  .pin span{font-size:12px}
+  #nav{gap:18px}
+  #nav a,.git{font-size:13px}
+  .copy p{font-size:15px}
+  .eyebrow{font-size:12px;letter-spacing:.1em;gap:9px}
+  .eyebrow:lang(en){font-size:10px}
+  .cta{gap:20px}
+  .primary{padding-inline:16px;gap:14px;font-size:14px}
+  .under{font-size:14px;gap:7px}
+  .p0 span{right:calc(50% + 25px);bottom:calc(50% + 27px)}
+  .p0 span:before{width:15px}
+  h1:lang(en){font-size:5.8vw}
+  .part button{min-height:59px;font-size:16px}
+  .lead{font-size:15px}
+  .controls{gap:12px;padding-inline:16px;grid-template-columns:1fr 1fr}
+  .controls>div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:22px;margin-top:9px}
+  .controls>div:last-child .smallLabel{flex:1;flex-shrink:0;margin:0}
+  #reveal{width:49%;min-height:43px}
+  .rowHead{min-height:67px;padding-block:14px 17px}
+  .adjust{gap:4px}
+  .adjust button{width:31px;height:31px}
+  .areaHead h3{font-size:18px}
+  .cell{aspect-ratio:.94}
+  .cell b{min-width:16px;height:16px;font-size:11px}
+  .picked .cardStar{transform:translate(14%,21%)}
+  .underCards{font-size:11px}
+  .tally i{width:12px}
+  .labIntro{display:block}
+  .commands{margin-top:14px}
+  .resultGrid{gap:4%}
+  #reference button{font-size:13px;padding-inline:8px}
+  .deck{gap:10px}.deck small{max-width:195px;font-size:12px;text-align:right}
+  #matrix th,#matrix thead th{font-size:12px;padding-inline:2px}
+  #matrix td{padding-inline:3px}
+  #matrix caption{font-size:13px}
+  #ledger{gap:18px;grid-template-columns:1.4fr 1fr}
+}
+@media(max-width:760px){
+  :root{--gutter:5.4vw;--mast:61px}
+  .brand b{font-size:19px}
+  .brand img{width:34px;height:34px;margin-left:-4px}
+  .brand{gap:6px}
+  #nav{display:none;position:absolute;top:100%;left:calc(-1 * var(--gutter));width:100vw;height:auto;background:#071721fa;border-bottom:1px solid var(--hair);padding:8px var(--gutter) 17px;box-shadow:0 25px 30px #0003}
+  #mast.showMenu #nav{display:block}
+  #nav a{min-height:50px;justify-content:start}
+  #nav a.active:after{display:none}
+  #nav a.active{color:var(--gold)}
+  #burger{display:grid;place-items:center;height:44px;width:38px;margin-right:-7px}
+  #burger .ic{width:24px;height:24px}
+  .git{font-size:13px;gap:2px}
+  .git .ic{width:13px}
+  .end{gap:17px}
+  #lang{font-size:12px;gap:4px}
+  #signal{--heroH:clamp(295px,80vw,444px);overflow:hidden}
+  #sea{height:calc(var(--heroH) + 48px)}
+  #sea:before{background:none}
+  #sea:after{background:linear-gradient(#050f195e,transparent 23%,transparent 68%,#050f19 97%);box-shadow:inset 0 -16px 30px #050f1940}
+  .intro{min-height:0;justify-content:flex-start;padding-top:var(--heroH)}
+  .plate{width:max(127%,1.75 * var(--heroH));left:50%;top:46%;transform:translate(-59.8%,-46%)}
+  .pin span{font-size:11px;letter-spacing:0}
+  .pin i{height:26px;width:26px;font-size:12px}
+  .pin i:before{inset:-6px}
+  .p0 span{bottom:calc(50% + 25px);right:calc(50% + 27px)}
+  .p0 span:before{width:16px}
+  .p1 span{bottom:calc(50% + 15px);right:calc(50% + 30px)}
+  .p1 span:before{width:17px}
+  .p2 span{left:calc(50% + 27px);top:calc(50% + 22px)}
+  .p2 span:before{width:17px}
+  .keyMap{display:none}
+  .floating{top:13px;left:0;right:0;justify-content:space-between}
+  .fiction{font-size:11px;line-height:1.3}
+  .fiction i{width:6px;height:6px}
+  #motion{width:32px;height:32px}
+  .copy{width:100%;margin:0;padding:11px 0 28px;position:relative;z-index:2}
+  .eyebrow{font-size:12px;letter-spacing:.1em;margin-bottom:13px;gap:10px}
+  .eyebrow:lang(en){font-size:10.5px;letter-spacing:.08em}
+  .eyebrow i{width:22px}
+  h1{font-size:clamp(29px,7.95vw,49px);letter-spacing:-.055em}
+  h1 br{display:none}
+  h1:lang(en){font-size:clamp(28px,7.15vw,45px);letter-spacing:-.05em}
+  h1:lang(en) span:last-of-type{margin-left:.19em}
+  .copy p{font-size:15px;line-height:1.69;margin-top:14px;letter-spacing:.01em;max-width:none}
+  .copy p:lang(en){max-width:none}
+  .cta{gap:23px;margin-top:21px}
+  .primary,.under{font-size:14px;gap:11px}
+  .primary{min-height:47px;padding:0 17px}
+  .under .ic,.primary .ic{width:17px;height:17px}
+  .console{display:contents}
+  .mapActions{position:absolute;top:calc(var(--heroH) - 51px);width:100%;z-index:5;justify-content:center}
+  .mapActions .switch{background:#061521e6;box-shadow:0 4px 24px #04122144}
+  .mapActions .switch button{min-height:35px;padding:0 14px;font-size:13px;gap:7px}
+  .mapActions .switch .ic{width:16px;height:16px}
+  .readingText{width:100%;border:0;border-top:1px solid var(--hair);padding:20px 0 26px;gap:13px;position:relative;pointer-events:auto;min-height:126px}
+  #spotTitle{font-size:14px}
+  #spotNote{font-size:13px;line-height:1.62}
+  #spotCode{width:26px;height:26px;font-size:12px}
+  #nextPin{height:35px;width:35px}
+  .feature,.notes,.resultGrid{grid-template-columns:1fr;gap:28px}
+  .whiteFrame,#lab>.frame{padding:55px 0 60px}
+  .indexLabel{gap:10px;font-size:13px;margin-bottom:22px}
+  .indexLabel i{width:23px}
+  .indexLabel b:lang(en){font-size:11px}
+  .lead{font-size:15px;line-height:1.82;margin-top:16px}
+  .notes .lead{max-width:none}
+  h2{font-size:clamp(31px,7.8vw,48px)}
+  h2:lang(en){font-size:clamp(33px,8vw,50px)}
+  .part button{min-height:58px;gap:13px;font-size:16px}
+  .part p{padding:0 6px 19px 28px}
+  .chapters{margin-top:22px}
+  .figureTop,figcaption{padding:15px 16px}
+  .figureTop b{font-size:14px}
+  figcaption{font-size:12px}
+  figcaption .circle{height:36px;width:36px}
+  .tag{font-size:11px;letter-spacing:0;padding:3px 7px;margin-left:2px}
+  #lab .indexLabel{margin-bottom:18px;justify-content:flex-start;gap:10px}
+  .labIntro{display:block;margin-bottom:14px}
+  .commands{margin-top:10px;gap:17px}
+  .commands button{font-size:13px;gap:5px}
+  .commands .ic{width:16px}
+  .controls{display:flex;flex-direction:column;gap:16px;padding:18px 15px}
+  .smallLabel{font-size:14px;margin-bottom:9px;gap:7px}
+  .smallLabel span{font-size:12px;width:19px;height:19px}
+  .controls .switch{width:100%}
+  .controls .switch button{min-height:36px;font-size:13px;padding:0 3px}
+  #reveal{min-height:44px;font-size:14px}
+  .controls>div:last-child{display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .controls>div:last-child .smallLabel{margin:0;letter-spacing:normal}
+  #reveal{width:48%;padding:0 5px;gap:5px}
+  #reveal:lang(en){font-size:12px}
+  #reveal .ic:first-child{width:16px}
+  .rowHead{min-height:72px;padding:13px 0 15px;gap:8px}
+  .steps{gap:3px}
+  .steps button{height:34px;padding:0 9px;font-size:13px}
+  .steps button:lang(en){font-size:12px;padding:0 6px}
+  .monthRead{font-size:12px;line-height:1.43;text-align:right;max-width:9em}
+  .board{padding:0 14px}
+  #areas{grid-template-columns:1fr;gap:18px}
+  .area+.area:before{display:none}
+  .area{display:grid;grid-template-columns:.48fr 1fr;gap:6px 13px;align-items:center}
+  .areaHead{margin:0;flex-direction:column;align-items:flex-start;gap:7px}
+  .areaHead h3{font-size:16px}
+  .adjust{gap:6px}
+  .adjust span{min-width:12px;font-size:15px}
+  .adjust button{width:31px;height:31px;font-size:18px}
+  .underCards{margin:0;align-self:start;font-size:12px;white-space:nowrap}
+  .pieces{grid-area:1/2/3/3;gap:4px}
+  .tally{display:none}
+  .cell{aspect-ratio:1.14}
+  .cell b{min-width:14px;height:14px;font-size:10px;left:1px;top:1px;border-radius:1px}
+  .cardStar{font-size:19px}
+  .picked .cardStar{transform:translate(18%,11%)}
+  .boardKey{margin-top:17px;padding-top:12px;align-items:flex-start;gap:7px;flex-direction:column;font-size:12px}
+  .boardKey>div{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px;width:100%}
+  .boardKey>div>span{gap:9px}
+  .boardKey .glint{margin-left:4px;margin-right:3px}
+  .boardKey .trail{width:15px}
+  .boardKey .star{font-size:17px}
+  #budget{min-height:32px}
+  #captionbar{min-height:58px;font-size:12px;padding:6px 0 16px}
+  #inspect{gap:7px 10px}
+  #inspect strong{width:100%}
+  #ledger{display:block;padding:10px;margin:0 0 10px}
+  #ledger table{font-size:12px}
+  #ledger td,#ledger th{padding:6px 0}
+  #ledger p{font-size:13px;line-height:1.65;margin:13px 0 3px}
+  .deck{padding:13px 14px;gap:8px;flex-wrap:wrap;justify-content:space-between;font-size:13px}
+  .deck small{width:100%;font-size:12px}
+  .deck .steps button:lang(en){font-size:12px;padding:0 7px}
+  #compare{margin-top:20px;padding:18px 16px 22px;scroll-margin-top:10px}
+  .resultHead{flex-wrap:wrap;gap:8px;margin-bottom:19px}
+  .resultHead .commands{margin:0}
+  .resultGrid h3{font-size:23px}
+  .resultGrid p{font-size:14px;margin:14px 0 18px}
+  #reference button{font-size:13px;min-height:35px}
+  #matrix caption{font-size:13px}
+  #matrix td,#matrix th{padding:10px 3px}
+  #matrix th,#matrix thead th{font-size:12px}
+  #matrix td{font-size:17px}
+  .equation{font-size:13px;gap:6px}
+  .equation b{font-size:14px;letter-spacing:-.02em}
+  #interpret{font-size:13px;line-height:1.8;margin-top:20px;padding-top:15px}
+  summary{padding:18px 0;font-size:16px}
+  details p{font-size:14px;line-height:1.8;padding:0 10px 20px 0}
+  footer .frame{padding:28px 0;gap:10px}
+  footer .frame>span{display:none}
+  dialog{padding:22px}dialog ol{margin-block:15px}
+  dialog li{font-size:14px}
+}
+@media(max-width:370px){
+  #mast .end{gap:11px}
+  .mastInner{gap:10px}
+  #mast .brand b{font-size:17px}
+  #mast .brand img{width:27px}
+  .brand{gap:4px}
+  .mapActions .switch button{padding:0 9px;font-size:12px}
+  .eyebrow:lang(en){letter-spacing:.015em}
+  .cta{gap:16px}
+  .cta a{font-size:13px;gap:6px}
+  .cta .primary{padding-inline:13px}
+  .copy p{font-size:14px}
+  .steps button{padding:0 6px}
+  .steps button:lang(en){padding:0 4px}
+  .area{gap:5px 7px}
+  .adjust{gap:4px}
+  .adjust button{width:29px;height:29px}
+  .smallLabel,.controls .switch button{font-size:12px}
+  #reveal{font-size:13px}
+  #reveal .ic{display:none}
+  .cell{aspect-ratio:.94}
+  #lab .tag{font-size:10px}
+  .p2 span{left:calc(50% + 18px)}
+  .p2 span:before{width:8px}
+  .p1 span{right:calc(50% + 24px);bottom:calc(50% + 10px)}
+  .p1 span:before{width:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+@media print{
+  :root{--mast:0px}
+  .frame{width:94%}
+  #mast,#motion,.commands,.cta,footer,.circle,.controls,#captionbar{display:none}
+  #lab>.frame,.whiteFrame{padding:24px 0}
+  #signal,.sheet,#desk,#compare,#lab>.frame{break-inside:avoid}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+#desk{scroll-margin-top:18px}
+#desk:focus{outline:0}
+.verdict{display:flex;align-items:center;gap:16px;justify-content:space-between;border-top:1px solid var(--hair);padding-top:20px;margin-top:25px;color:#c6dce0;font-size:14px}
+.verdict b{color:#ffdcad}
+.verdict #interpret{border:none;padding:0;margin:0}
+.swapKey{flex:none;border:1px solid #7bbbae80;color:#a5efdb;min-height:42px;font-weight:500;padding:0 15px;border-radius:4px;font-size:14px}
+.swapKey:hover{color:#12312c;background:#9cf8e2}
+@media(min-width:761px) and (max-width:1000px){
+  .plate{top:46%}
+  .plate .bed,.plate .lights,.plate .mesh{mask-image:linear-gradient(transparent 0%,#000 17%,#000 81%,transparent)}
+  .keyMap{bottom:166px}
+}
+@media(max-width:760px){
+  .p2 span{right:auto;left:calc(50% + 24px);top:auto;bottom:calc(50% + 17px);border-top:0;border-bottom:1px solid #aac8d3b8;padding:0 2px 3px}
+  .p2 span:before{right:100%;top:auto;bottom:-1px;width:14px;transform:rotate(-35deg)}
+  .resultHead .commands{width:100%;justify-content:space-between;gap:9px}
+  .resultHead .commands button{font-size:12px;gap:4px}
+  .verdict{display:block;font-size:13px;margin-top:19px}
+  .swapKey{width:100%;margin-top:15px}
+  .controls>div:last-child .smallLabel:lang(en){font-size:12px}
+}
+@media(max-width:385px){.resultHead .commands .ic{display:none}}
+
+@media(max-width:370px){
+  h1:lang(en){font-size:10.6vw;line-height:1.07}
+  h1:lang(en) br{display:block}
+  h1:lang(en) span:last-of-type{margin-left:0}
+}
+@media(min-width:761px) and (max-width:820px){
+  #nav a{font-size:12px}
+  #nav{gap:15px}
+  .keyMap{bottom:184px}
+}
+</style>
+
+</head>
+<body>
+<svg aria-hidden="true" class="definitions" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1.3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="track" viewBox="0 0 24 24"><path d="M3 18C8 3 16 22 21 5m-2 9c-4 8-11-6-12 7"/><circle cx="21" cy="5" r="1.6"/></symbol>
+<symbol id="stack" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="reverse" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3m-3 3-3 3a5 5 0 0 1-7-7l3-3M8 16l8-8"/></symbol>
+<symbol id="savePng" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1 12C7 2 17 2 23 12 17 22 7 22 1 12Z"/><circle r="3.1" cx="12" cy="12"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.9c-1 .3-1 1-1 2M12 17v.1"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+</svg>
+<a href="#signal" class="skip" data-en="Skip to main content">跳转至正文</a>
+<header id="mast">
+  <div class="mastInner frame">
+    <a href="#signal" class="brand"><img src="assets/mark.svg" alt="" width="40" height="40"><b>SquidScope</b><span data-en="Night atlas">夜海图谱</span></a>
+    <nav id="nav" aria-label="主要章节" data-aria-en="Sections">
+      <a href="#signal" class="active" data-en="Signals">海上信号</a>
+      <a href="#system" data-en="Research">研究贡献</a>
+      <a href="#lab" data-en="Try it">决策推演</a>
+      <a href="#guide" data-en="Notes">阅读指南</a>
+    </nav>
+    <div class="end">
+      <button id="lang" aria-label="Switch to English" lang="en"><span>中</span><i>/</i><span>EN</span></button>
+      <a class="git" href="https://github.com/lucasje308-spec/squid-scope" target="_blank" rel="noopener noreferrer">GitHub<svg class="ic ne"><use href="#arr"/></svg></a>
+      <button id="burger" aria-label="导航菜单" data-aria-en="Menu" aria-controls="nav" aria-expanded="false"><svg class="ic"><use href="#menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section id="signal" data-layer="both" data-spot="0" aria-labelledby="introHeading">
+  <div id="sea" role="group" aria-label="虚构海湾的交互示意图" data-aria-en="Interactive illustration of an imaginary bay">
+    <div class="plate">
+      <img class="bed" alt="" width="2350" height="1692" src="assets/isles.webp" fetchpriority="high">
+      <img class="lights" alt="" width="2350" height="1692" src="assets/glow.webp" fetchpriority="high">
+      <svg id="voyages" aria-hidden="true" viewBox="0 0 1000 720" preserveAspectRatio="none"></svg>
+      <div class="mesh" aria-hidden="true"></div>
+      <div class="pins">
+        <button class="pin p0" data-pin="0" aria-pressed="true" aria-controls="reading"><i>A</i><span data-en="Offshore cluster">外海光群</span></button>
+        <button class="pin p1" data-pin="1" aria-pressed="false" aria-controls="reading"><i>B</i><span data-en="Coastal glow">沿岸强光</span></button>
+        <button class="pin p2" data-pin="2" aria-pressed="false" aria-controls="reading"><i>C</i><span data-en="Dim waters">暗光海域</span></button>
+      </div>
+    </div>
+    <div class="keyMap">
+      <span><i class="glint"></i><span data-en="Light">灯光</span></span>
+      <span><i class="trail"></i><span data-en="Earlier AIS">历史 AIS</span></span>
+    </div>
+  </div>
+  <div class="frame intro">
+    <div class="copy">
+      <div class="eyebrow"><i></i><span data-en="Squid fisheries  /  Interactive field guide">鱿钓渔业监测 · 交互图解</span></div>
+      <h1 id="introHeading"><span data-en="A sea of lights.">夜海之上，</span><br><span data-en="Where to look?">先看哪里？</span></h1>
+      <p data-en="Satellites see lights. Past AIS records suggest where vessels worked. With only a few places to review, how should we use both clues?">卫星看见海上的灯，历史 AIS 记录留下作业线索。复核名额有限，如何把两种线索变成一份优先清单？</p>
+      <div class="cta">
+        <a class="primary" href="#lab"><span data-en="Try a decision">进入决策推演</span><svg class="ic se"><use href="#arr"/></svg></a>
+        <a class="under" href="#system"><span data-en="Our approach">研究思路</span><svg class="ic down"><use href="#arr"/></svg></a>
+      </div>
+    </div>
+    <div class="floating"><div class="fiction"><i></i><span data-en="Fictional illustration">虚构海域 · 非实测</span></div>
+      <button id="motion" class="circle" aria-label="暂停示意动画" title="暂停示意动画"><svg class="ic"><use href="#pause"/></svg></button>
+    </div>
+    <div class="console">
+      <div class="mapActions">
+        <div class="mono" data-en="View layers">图层切换</div>
+        <div class="switch" id="layers" role="group" aria-label="图层切换" data-aria-en="View layers">
+          <button data-layer="lights" aria-pressed="false"><svg class="ic amber"><use href="#sun"/></svg><span data-en="Light">灯光</span></button>
+          <button data-layer="tracks" aria-pressed="false"><svg class="ic aqua"><use href="#track"/></svg><span data-en="Past AIS">历史 AIS</span></button>
+          <button data-layer="both" aria-pressed="true"><svg class="ic"><use href="#stack"/></svg><span data-en="Both">叠加</span></button>
+        </div>
+      </div>
+      <div class="readingText" id="reading" aria-live="polite" aria-atomic="true">
+        <b id="spotCode">A</b>
+        <div><strong id="spotTitle">外海光群</strong><span id="spotNote">示意灯点与过往活动在这里重叠。两种线索吻合，值得进一步复核。</span></div>
+        <button id="nextPin" class="circle" aria-label="下一个观察点" data-aria-en="Next point"><svg class="ic"><use href="#arr"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <noscript><p lang="zh">需要启用 JavaScript 才能使用交互推演。 · Enable JavaScript to try the walkthrough.</p></noscript>
+</section>
+<section id="system" aria-labelledby="sysHeading" class="sheet">
+  <div class="frame whiteFrame">
+    <div class="indexLabel"><span>01</span><i></i><b data-en="Research contributions">研究贡献</b></div>
+    <div class="feature">
+      <div class="explain">
+        <h2 id="sysHeading"><span data-en="Which cells first?">先看哪些海格，</span><br><span data-en="How many per region?">每片海分多少？</span></h2>
+        <p class="lead" data-en="We use machine learning to rank cells using night lights and past AIS activity, then schedule reviews across regions and months. Changing the ranking can change the value of the same schedule.">我们用机器学习把卫星夜光与历史 AIS 活动放在一起，为海格排序，再按区域和月份分配复核名额。排序一变，同一套排期的价值也可能改变。</p>
+        <div class="chapters" id="chapters">
+          <div class="part">
+            <h3><button data-chapter="0" aria-expanded="true" aria-controls="exp0"><span>01</span><em data-en="Combine two clues">联合建模</em><i></i></button></h3>
+            <div id="exp0"><p data-en="Compare current light patterns with earlier automatic identification system (AIS) activity in the same sea cells. Learn which cells to check first. Hold out current AIS activity for evaluation. The lines illustrate past activity. The model uses cell summaries.">把当期卫星夜光与此前的船舶自动识别系统（AIS）活动汇总对齐到海格，学习区域内的复核顺序。当期 AIS 参考记录留到评价时再揭开。页面用线条示意历史活动，实际建模使用海格汇总。</p></div>
+          </div>
+          <div class="part">
+            <h3><button data-chapter="1" aria-expanded="false" aria-controls="exp1"><span>02</span><em data-en="Schedule a finite budget">跨区排期</em><i></i></button></h3>
+            <div id="exp1" hidden><p data-en="Each place allows one cell to be reviewed in one month. A schedule decides how deep to read into each ranked list while respecting monthly capacity, regional minimum allocations and each region’s total allocation.">一个名额对应某月复核一个海格。给各区的清单划出不同的截点，同时守住月度总容量、区域最低名额和各区跨月总额。这里调配的是复核工作量。</p></div>
+          </div>
+          <div class="part">
+            <h3><button data-chapter="2" aria-expanded="false" aria-controls="exp2"><span>03</span><em data-en="Test the interaction">检验排序与排期的交互作用</em><i></i></button></h3>
+            <div id="exp2" hidden><p data-en="Cross two rankings with two schedules on the same months. Compare the change due to scheduling under each ranking. This separates the effect of a different list from the effect of reading more of it.">在同一批月份下，把两种排序与两套排期交叉成四组。分别计算换排期带来的变化，再比较两次变化，检验排序是否改变了排期的价值。</p></div>
+          </div>
+        </div>
+      </div>
+      <figure id="diagram" data-stage="0">
+        <div class="figureTop"><b id="diagramTitle" data-en="Signals aligned by cell">海格对齐示意</b><span id="plateCount">01 / 03</span></div>
+        <div id="diagramContent" aria-hidden="true"></div>
+        <figcaption><span data-en="Concept illustration · fictional">原理示意 · 虚构内容</span>
+          <span><button id="figBack" aria-label="上一张示意图" data-aria-en="Previous illustration" class="circle"><svg class="ic left"><use href="#arr"/></svg></button>
+          <button id="figNext" class="circle" aria-label="下一张示意图" data-aria-en="Next illustration"><svg class="ic"><use href="#arr"/></svg></button></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<section id="lab" aria-labelledby="labHeading">
+  <div class="frame">
+    <div class="indexLabel"><span>02</span><i></i><b data-en="Decision exercise">决策推演</b><small class="tag" data-en="Fictional · no study results">虚构推演 · 非研究结果</small></div>
+    <div class="labIntro">
+      <div><h2 id="labHeading" data-en="You have six places.">给你六个复核名额。</h2>
+      <p class="lead" data-en="Try a ranking and assign six reviews per month across three fictional regions. Reveal the hidden stars to see what you found.">三片虚构海域，每月只看六格。先选排序，再分名额，最后翻开底牌，看看清单选中了几颗星。</p></div>
+      <div class="commands">
+        <button data-help="1"><svg class="ic"><use href="#help"/></svg><span data-en="How to play">玩法说明</span></button>
+        <button id="reset"><svg class="ic"><use href="#reverse"/></svg><span data-en="Reset">重置</span></button>
+      </div>
+    </div>
+    <div id="desk">
+      <div class="controls">
+        <div>
+          <div class="smallLabel"><span>1</span><b data-en="Pick a local ranking">区内怎么排</b></div>
+          <div role="group" id="orders" class="switch" aria-label="区内排序" data-aria-en="Ranking">
+            <button data-order="0" aria-pressed="false" data-en="Light">看灯光</button>
+            <button data-order="1" aria-pressed="false" data-en="Past AIS">看历史</button>
+            <button data-order="2" aria-pressed="true" data-en="Joint">联合排序</button>
+          </div>
+        </div>
+        <div>
+          <div class="smallLabel"><span>2</span><b data-en="Allocate across regions">跨区怎么分</b></div>
+          <div role="group" id="plans" class="switch" aria-label="名额排期" data-aria-en="Schedule">
+            <button data-plan="even" aria-pressed="false" data-en="Equal">平均分</button>
+            <button data-plan="rotate" aria-pressed="true" data-en="Rotate">轮流侧重</button>
+            <button data-plan="manual" aria-pressed="false" data-en="Adjust">自定义</button>
+          </div>
+        </div>
+        <div>
+          <div class="smallLabel"><span>3</span><b data-en="Reveal a fictional key">翻开虚构底牌</b></div>
+          <button id="reveal" class="primary" aria-expanded="false" aria-controls="compare"><svg class="ic"><use href="#eye"/></svg><span data-en="Reveal all months">核验三个月</span><svg class="ic down"><use href="#arr"/></svg></button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="rowHead">
+          <div id="months" class="steps" role="group" aria-label="选择演示月" data-aria-en="Pick a month">
+            <button data-month="0" aria-pressed="true" data-en="Month 1">第一月</button>
+            <button data-month="1" aria-pressed="false" data-en="Month 2">第二月</button>
+            <button data-month="2" aria-pressed="false" data-en="Month 3">第三月</button>
+          </div>
+          <span class="monthRead" id="monthRead"></span>
+        </div>
+        <div id="areas"></div>
+        <div class="boardKey">
+          <div>
+            <span><i class="glint"></i><span data-en="Light cue">示意灯光</span></span>
+            <span><i class="trail"></i><span data-en="Past activity">过往活动</span></span>
+            <span><i class="selected"></i><span data-en="Selected · rank">入选 · 序号</span></span>
+            <span><i class="star">✦</i><span id="starCaption" data-en="Hidden">底牌待揭</span></span>
+          </div>
+          <button id="budget" aria-expanded="false" aria-controls="ledger"><span data-en="Check the budget">核对名额</span><svg class="ic down"><use href="#arr"/></svg></button>
+        </div>
+        <div id="ledger" hidden></div>
+        <div id="captionbar">
+          <div id="inspect" aria-live="polite"></div>
+          <button id="inspectReset" aria-label="关闭海格说明" data-aria-en="Close cell details" hidden><svg class="ic"><use href="#close"/></svg></button>
+        </div>
+      </div>
+      <div class="deck">
+        <strong data-en="Key">虚构底牌</strong>
+        <div id="scenarios" class="steps" role="group" aria-label="选择虚构底牌" data-aria-en="Choose an answer key">
+          <button data-deck="0" aria-pressed="true" data-en="Moving clusters">光群迁移</button>
+          <button data-deck="1" aria-pressed="false" data-en="Bright patches">强光集中</button>
+        </div>
+        <small data-en="All orders and stars are hand-designed for learning.">所有顺序和星标均为手工编排的教学示例。</small>
+      </div>
+    </div>
+    <div id="live" role="status" class="sr"></div>
+    <section id="compare" aria-labelledby="cmpTitle" hidden>
+      <div class="resultHead">
+        <span class="tag" data-en="Fictional · three months">虚构推演 · 三个月合计</span>
+        <div class="commands">
+          <button id="backBoard"><svg class="ic up"><use href="#arr"/></svg><span data-en="Adjust">调整选择</span></button>
+          <button id="share"><svg class="ic"><use href="#link"/></svg><span data-en="Copy scenario link">复制情景链接</span></button>
+          <button id="download"><svg class="ic"><use href="#savePng"/></svg><span data-en="Save a card">保存推演卡</span></button>
+        </div>
+      </div>
+      <div class="resultGrid">
+        <div>
+          <h3 id="cmpTitle"></h3>
+          <p id="comparisonText"></p>
+          <div id="reference" class="switch" role="group" aria-label="比较基准" data-aria-en="Reference ranking">
+            <button data-base="0" aria-pressed="true" data-en="vs. light">对比灯光</button>
+            <button data-base="1" aria-pressed="false" data-en="vs. past AIS">对比历史</button>
+          </div>
+        </div>
+        <div id="matrix"></div>
+      </div>
+      <div class="verdict"><div><b id="caseName"></b><span id="interpret"></span></div><button class="swapKey" id="swapKey"></button></div>
+    </section>
+    <div id="toast" role="status" hidden></div>
+  </div>
+</section>
+<section id="guide" class="sheet" aria-labelledby="guideHeading">
+  <div class="frame whiteFrame">
+    <div class="indexLabel"><span>03</span><i></i><b data-en="Reading notes">阅读指南</b></div>
+    <div class="notes">
+      <div>
+        <h2 id="guideHeading" data-en="What can we infer?">如何理解这项研究？</h2>
+        <p class="lead" data-en="The study concerns how to prioritise records for review. All maps, traces, cards and scores here are fictional illustrations.">研究关注监测记录的复核优先级。网页中的海域、航迹、星标与推演分数均为虚构示意。</p>
+      </div>
+      <div id="notes">
+        <details open><summary data-en="What does a review place buy?">一个复核名额代表什么？</summary><p data-en="It puts one sea cell for one month on a list for closer inspection. These are choices for desk review. They do not set catch quotas, direct fishing vessels or establish infractions.">它把一个海格在某个月的记录放进待查清单，交给分析人员进一步核对。复核名额不等于捕捞配额，清单也不能直接指挥渔船作业或认定违规。</p></details>
+        <details><summary data-en="Where does machine learning enter?">机器学习解决了哪一步？</summary><p data-en="The research models the joint information in night lights and past AIS activity to prioritise cells. Scheduling then decides how many cells each region can contribute. In the demonstration each order is drawn in advance. No model runs here.">研究用机器学习刻画夜间灯光与历史 AIS 活动之间的联系，为海格排序。排期再决定每个区域能从清单前列取多少格。页面里的顺序提前编好，没有接入研究模型。</p></details>
+        <details><summary data-en="Why compare four combinations?">为什么要做四组比较？</summary><p data-en="A change of schedule can help one ranking and hurt another. Holding the total workload fixed and crossing both choices lets us ask how much the effect of scheduling changes with the ranking. The sign can go either way.">同一项名额调整可能帮助一种排序，也可能让另一种排序选得更差。固定复核工作量，交叉替换两部分，才能看出排期的收益会随排序改变多少。变化可以为正、为零或为负。</p></details>
+        <details><summary data-en="What is the reference?">研究用什么作为评价参考？</summary><p data-en="In retrospective evaluation, we ask how much withheld, AIS-derived apparent fishing activity falls inside the selected cells. Incomplete AIS coverage limits what we can observe. The stars in this exercise carry no measured hours or economic value.">真实研究在历史回放中核对入选海格覆盖了多少当期留出的 AIS 推断作业活动。AIS 覆盖有局限，未记录不能解读为没有作业。演示中的星标不对应真实工时、渔获、油耗或经济收益。</p></details>
+        <details><summary data-en="What is public here?">网站公开了哪些材料？</summary><p data-en="This independent explainer contains only presentation files, original illustrations and fictional examples. It includes no experimental observations, numerical findings, model weights, analytical code, manuscript files or original paper figures.">本页面仅公开展示文件、原创示意图与虚构教学情景。实验观测、实证数值、模型权重、研究代码、论文文件和论文原图均未放入本项目。</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="frame">
+    <a class="brand" href="#signal"><img src="assets/mark.svg" width="34" height="34" alt=""><b>SquidScope</b></a>
+    <span data-en="An illustrated guide to squid fisheries monitoring">鱿钓渔业监测交互图解</span>
+    <a href="#signal" class="under"><span data-en="Back to the sea">回到夜海</span><svg class="ic up"><use href="#arr"/></svg></a>
+  </div>
+</footer>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dTop"><h2 id="helpTitle" data-en="How to play">玩法说明</h2><button data-help="0" class="circle" aria-label="关闭" data-aria-en="Close"><svg class="ic"><use href="#close"/></svg></button></div>
+  <ol>
+    <li data-en="Choose a ranking. Each bay has eight fictional cells. A number on a cell shows its position in that bay’s selected list. Click a cell to compare all three ranks.">选一种排序。每片海有八格，入选格上的数字是区内顺序。点任意一格，比较三种排序给它的位置。</li>
+    <li data-en="Assign six places per month. Use + or − in a region to move one place. The same pattern rotates through the other months to keep all regional totals equal. Inspect the budget to see each adjustment.">每月分六个名额。点区域的加减号，在本月挪动一个名额。同一配置会在另两个月轮转，确保每片海三个月合计都是六格。展开“核对名额”查看全部变化。</li>
+    <li data-en="Reveal the stars. Each selected star counts once. Try the other fictional key with your choices unchanged. The four-way table compares a non-uniform plan with equal allocation.">翻开底牌，每选中一颗星计一分。保持你的选择，换另一套虚构底牌。下方四组比较会把非均分方案与平均分对照。</li>
+  </ol>
+  <button data-help="0" class="primary" data-en="Got it">开始推演</button>
+</dialog>
+<script>'use strict';
+(() => {
+const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+const on=(selector,evt,fn)=>$(selector).addEventListener(evt,fn);
+const clicks=(selector,fn)=>$$(selector).forEach(b=>b.addEventListener('click',()=>fn(b)));
+const txt=(selector,v)=>{$(selector).textContent=v};
+const use=(id,dir='')=>`<svg aria-hidden="true" class="ic ${dir}"><use href="#${id}"/></svg>`;
+const select=(els,key,which)=>$$(els).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===String(which))));
+const param=new URLSearchParams(location.search);
+const ui={en:param.get('lang')==='en',layer:'both',spot:0,stage:0};
+const tr=(zh,en)=>ui.en?en:zh;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let stopped=reduce.matches;
+const focusTo=(s)=>{const e=$(s);e.setAttribute('tabindex','-1');e.focus({preventScroll:true});e.scrollIntoView({block:'start'})};
+const go=(s)=>$(s).scrollIntoView({block:'start'});
+const escapeKey=e=>e.key==='Escape';
+function locale(){
+  const root=document.documentElement;
+  root.lang=tr('zh-Hans','en');
+  document.title=tr('SquidScope · 夜海图谱','SquidScope · A sea of signals');
+  $$('[data-en]').forEach(el=>{
+    if(el.dataset.zh===undefined)el.dataset.zh=el.textContent;
+    el.textContent=tr(el.dataset.zh,el.dataset.en);
+  });
+  $$('[data-aria-en]').forEach(el=>{
+    if(!el.dataset.ariaZh)el.dataset.ariaZh=el.getAttribute('aria-label');
+    el.setAttribute('aria-label',tr(el.dataset.ariaZh,el.dataset.ariaEn));
+  });
+  $('#lang').setAttribute('aria-label',tr('Switch to English','切换为中文'));
+}
+function menu(open){
+  $('#burger').setAttribute('aria-expanded',String(open));$('#mast').classList.toggle('showMenu',open);
+  $('#burger').innerHTML=use(open?'close':'menu');
+}
+on('#burger','click',()=>menu($('#burger').getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',e=>{if(!e.target.closest('#burger'))menu(false)});
+document.addEventListener('keydown',e=>{if(escapeKey(e))menu(false)});
+let pending=false;
+function highlight(){
+  pending=false;let now='signal';
+  for(const s of $$('main>section'))if(s.getBoundingClientRect().top<Math.max(110,innerHeight*.32))now=s.id;
+  if(scrollY+innerHeight>=document.documentElement.scrollHeight-6)now='guide';
+  for(const a of $$('#nav a')){
+    const active=a.hash==='#'+now;a.classList.toggle('active',active);
+    if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(highlight)}},{passive:true});
+window.addEventListener('resize',highlight,{passive:true});
+function trails(){
+  const routes=[
+    'M306 552 C410 523 444 469 483 389 S531 365 589 297 Q690 211 744 190',
+    'M203 520 C332 438 420 475 483 380 S532 355 556 321 Q608 247 716 238',
+    'M412 609 Q533 417 562 368 C587 321 603 338 604 325 Q660 236 742 190',
+    'M777 219 Q682 308 651 333 C614 368 564 323 546 355 C537 371 523 375 542 411',
+    'M734 203 Q665 316 628 321 C498 343 516 420 471 446 T359 538',
+    'M823 424 C711 525 657 403 612 454 S549 560 451 554 Q339 537 303 619',
+    'M815 446 C725 495 699 499 652 459 S622 465 594 479 Q531 472 505 492',
+    'M740 627 Q664 511 665 473 T578 443 C526 505 598 540 389 595',
+    'M307 286 C446 285 463 300 517 350 S576 381 598 345 T793 255',
+    'M455 560 C498 488 535 413 512 397 S511 376 549 335 Q569 318 591 318',
+    'M540 551 C641 559 706 403 646 448 Q590 495 622 484 T697 499 Q771 513 814 445',
+    'M628 167 C541 239 509 283 555 326 T590 312 Q617 278 655 278'
+  ];
+  let html=`<defs><linearGradient id="flux"><stop stop-color="#62e9dd" stop-opacity="0"/><stop offset=".35" stop-color="#35d3ce" stop-opacity=".75"/><stop offset=".82" stop-color="#7bffee"/><stop offset="1" stop-color="#70ffed" stop-opacity=".3"/></linearGradient></defs>`;
+  routes.forEach((d,i)=>{
+    const dur=13+i*1.31;
+    html+=`<g opacity="${(i%3===0)?.92:(i%3===1)?.68:.48}"><path id="tr${i}" d="${d}" fill="none" stroke="url(#flux)" stroke-width="${i%3===0?1.38:.78}" ${i%4===1?'stroke-dasharray="5 3"':''}/><g><circle r="4" fill="#58ebc8" opacity=".22"/><circle r="1.55" fill="#b5ffed"/><animateMotion dur="${dur}s" begin="-${2.6+i*.95}s" repeatCount="indefinite"><mpath href="#tr${i}"/></animateMotion></g></g>`;
+  });
+  $('#voyages').innerHTML=html;
+}
+function motion(){
+  const label=stopped?tr('播放示意动画','Play illustration'):tr('暂停示意动画','Pause illustration');
+  $('#motion').innerHTML=use(stopped?'play':'pause');
+  $('#motion').setAttribute('aria-label',label);$('#motion').title=label;
+  document.body.classList.toggle('motionOff',stopped);
+  const s=$('#voyages');
+  if(typeof s.pauseAnimations==='function'){
+    if(stopped||document.hidden||!heroVisible||ui.layer==='lights')s.pauseAnimations();else s.unpauseAnimations();
+  }
+}
+let heroVisible=true;
+if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{heroVisible=entries[0].isIntersecting;motion()}).observe($('#signal'));
+}
+document.addEventListener('visibilitychange',motion);
+reduce.addEventListener?.('change',e=>{stopped=e.matches;motion()});
+on('#motion','click',()=>{stopped=!stopped;motion()});
+const observations={
+  both:[
+    ['灯点与过往活动在这里重叠。两种线索吻合，值得进一步复核。','Lights overlap with past activity here. Two clues agree, giving us a reason to look closer.'],
+    ['这里很亮，也有活动线索接近。岸上照明可能混入，不能单凭亮度判定作业。','Activity approaches a bright coast. Shore lighting can confound a reading of offshore activity.'],
+    ['有过往活动，灯光却很弱。可以留作待查，不能把暗处直接判为空白。','Past activity crosses a dim patch. Low light alone cannot rule out activity.']
+  ],
+  lights:[
+    ['外海出现一簇密集亮点。切换历史 AIS，看看这里过去是否也有活动。','A dense cluster is visible offshore. Switch to past AIS to see whether it has a history of activity.'],
+    ['这片强光紧贴岸线。仅凭亮度，难以区分沿岸照明和海上作业。','This bright patch hugs the coast. Light alone cannot separate shore lighting from activity at sea.'],
+    ['这里几乎没有明显光点。试着打开历史 AIS，找找另一种线索。','Few light points stand out here. Switch to past AIS to look for a different clue.']
+  ],
+  tracks:[
+    ['多条示意线穿过该区。历史记录只能提供线索，不能替代当期核验。','Several illustrative paths cross this area. Past activity is a clue, not a present-day observation.'],
+    ['过往活动线索延伸到岸边。叠加灯光，看看发亮的岸线和海面有什么区别。','Past activity reaches the coast. Add the lights to compare the shoreline with the open water.'],
+    ['海上有连续的过往活动线索。切回叠加视图，看看只按灯光会忽略什么。','Past activity extends across this patch. Overlay the lights to see what a single source might miss.']
+  ]
+};
+function view(){
+  const {layer,spot}=ui;
+  $('#signal').dataset.layer=layer;$('#signal').dataset.spot=spot;
+  select('#layers button','layer',layer);select('.pin','pin',spot);
+  txt('#spotCode','ABC'[spot]);
+  txt('#spotTitle',$('.p'+spot+' span').textContent);
+  txt('#spotNote',tr(...observations[layer][spot]));motion();
+}
+clicks('#layers button',b=>{ui.layer=b.dataset.layer;view()});
+clicks('.pin',b=>{ui.spot=+b.dataset.pin;view()});
+on('#nextPin','click',()=>{ui.spot=(ui.spot+1)%3;view()});
+
+const label=(x,y,s,size=16,col='#223f4b',weight=500,anchor='start')=>
+  `<text x="${x}" y="${y}" fill="${col}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${s}</text>`;
+const rect=(x,y,w,h,fill,r=4,stroke='none')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="${r}" stroke="${stroke}"/>`;
+const line=(x1,y1,x2,y2,col='#7b9998',attrs='')=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${col}" fill="none" ${attrs}/>`;
+function surfaces(){
+  let out=`<defs><clipPath id="slice"><rect x="0" y="0" width="240" height="240" rx="4"/></clipPath><filter id="shade" x="-30%" width="170%" y="-30%" height="190%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+  <path d="M45 370 224 279 405 369 225 452Z" fill="#1e4553" opacity=".19" filter="url(#shade)"/>`;
+  const captions=[
+    [tr('当期灯光','Lights'),tr('卫星观测示意','Illustrated glow'),'#ffbd54'],
+    [tr('历史 AIS','Earlier AIS'),tr('过往活动示意','Activity sketch'),'#57decc'],
+    [tr('联合排序','Joint order'),tr('优先复核海格','Cells to review'),'#a2f1d7']
+  ];
+  for(let j=0;j<3;j++){
+    const y=98+j*127;
+    const x=225;
+    const pts=`M40 ${y}l185 -88 185 88-185 88Z`;
+    out+=`<path d="${pts}" transform="translate(0 8)" fill="${j===2?'#076356':'#213f52'}"/><path d="${pts}" fill="#112837" stroke="#63847f" stroke-width="2"/>
+      <g transform="matrix(.77,.366,-.77,.366,225,${y-87.84})"><g clip-path="url(#slice)" style="isolation:isolate">
+      <image href="assets/isles.webp" x="-103" y="-38" width="408" height="294" preserveAspectRatio="none"/>
+      ${j===0?'<image href="assets/glow.webp" x="-103" y="-38" width="408" height="294" preserveAspectRatio="none" style="mix-blend-mode:screen"/>':''}`;
+    if(j===1){
+      out+=`<g transform="translate(-103,-38) scale(.408)" fill="none" stroke="#62e2d2">`;
+      for(const p of $$('#voyages path[id]'))out+=`<path d="${p.getAttribute('d')}" stroke-width="3.3" opacity=".85"/>`;
+      out+='</g>';
+    }else if(j===2){
+      out+=rect(0,0,240,240,'#1058456b');
+      for(const [r,c] of [[3,4],[3,5],[4,3],[4,4],[4,5],[5,3],[2,5],[5,6],[6,2]]){
+        out+=rect(c*24+1.5,r*24+1.5,21,21,(r+c)%2?'#8cebd1':'#55c9ad',1,'#c9f8db');
+      }
+    }else{
+      for(let k=0;k<49;k++){
+        const u=116+Math.cos(k*7.05)*(17+k*.57);
+        out+=`<circle cx="${u}" cy="${93+(119-u)*.64+Math.sin(k*3.65)*(12+k*.46)}" r="${k%3+1.25}" fill="${k%3?'#ffbc63':'#ffefbd'}"/>`;
+      }
+    }
+    for(let n=1;n<10;n++)out+=line(24*n,0,24*n,240,'#adf9ec50')+line(0,24*n,240,24*n,'#adf9ec50');
+    out+='</g></g>';
+    out+=`<path d="${pts}" fill="none" stroke="${j===2?'#16a890':'#849b9f'}" stroke-width="1.5"/>`;
+    out+=line(413,y,445,y)+`<circle cx="413" cy="${y}" r="4.5" fill="${captions[j][2]}" stroke="#48686a"/>`;
+    out+=label(457,y-5,captions[j][0],20,'#163643',650)+label(457,y+20,captions[j][1],15,'#496467');
+    if(j<2)for(const dx of [-154,154])out+=line(x+dx,y+24,x+dx,y+116,'#4d8786','stroke-dasharray="4 4"');
+  }
+  return out;
+}
+function rotations(){
+  let out='';
+  const num=[[4,1,1],[1,4,1],[1,1,4]],inks=['#1a7a71','#dd9d4e','#4b6f93'];
+  const names=zones();
+  for(let r=0;r<3;r++){
+    const cx=189+r*124;
+    out+=label(cx,57,names[r],17,'#1c3c48',600,'middle');
+    out+=rect(cx-54,78,108,259,'#f6f8f2',5);
+    for(let m=0;m<3;m++){
+      const cy=123+m*83;
+      out+=rect(cx-42,cy-21,84,42,inks[r]+(num[m][r]===4?'2c':'0a'));
+      for(let k=0;k<num[m][r];k++)out+=rect(cx-8.5*num[m][r]+17*k+2,cy-13,13,26,inks[r],2);
+      if(!r)out+=label(104,cy+6,tr(['第一月','第二月','第三月'][m],'Month '+(m+1)),16,'#284c58',500,'end');
+      if(r===2)out+=label(546,cy+6,'6',21,'#225c59',600,'middle');
+    }
+    out+=label(cx,379,'6',21,'#225c59',600,'middle');
+  }
+  return out+line(123,351,496,351)+line(506,77,506,336)+label(546,57,tr('合计','Sum'),16,'#456567',500,'middle')+
+    label(103,378,tr('合计','Total'),16,'#456567',500,'end')+
+    label(305,427,tr('每月名额相同 · 各区三个月总额不变','Same total each month and in each region'),17,'#335c61',500,'middle');
+}
+function corners(){
+  let out=`<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6.4" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0 7 3 0 6Z" fill="#2c766e"/></marker></defs>`;
+  const sx=[231,474],cy=[141,294];
+  out+=label(231,45,tr('平均分','Equal'),19,'#224454',600,'middle')+label(474,45,tr('换排期','Reallocate'),19,'#224454',600,'middle');
+  for(let j=0;j<2;j++){
+    out+=label(132,cy[j]+6,j?tr('联合排序','Joint'):tr('参照排序','Reference'),18,'#174653',600,'end');
+    out+=line(303,cy[j],402,cy[j],'#2c766e','marker-end="url(#arrow)" stroke-width="2"');
+    out+=label(353,cy[j]-12,j?'D − C':'B − A',17,'#17594e',600,'middle');
+    for(let k=0;k<2;k++){
+      out+=rect(sx[k]-60,cy[j]-57,120,114,j?'#145855':'#f9faf5',5,'#a2bfbb')+label(sx[k],cy[j]+13,'ABCD'[j*2+k],38,j?'#edfff5':'#173848',600,'middle');
+    }
+  }
+  return out+rect(133,386,442,53,'#cfe2d8',4)+label(354,419,'(D − C)  −  (B − A)',23,'#0b534d',600,'middle');
+}
+function chapter(n){
+  ui.stage=(n+3)%3;
+  $$('[data-chapter]').forEach((b,i)=>{
+    b.setAttribute('aria-expanded',String(i===ui.stage));$('#exp'+i).hidden=i!==ui.stage;
+  });
+  const stage=ui.stage;$('#diagram').dataset.stage=stage;
+  txt('#plateCount','0'+(stage+1)+' / 03');
+  const title=tr(['海格对齐示意','同一预算，轮流侧重','四组交叉比较'],['Align the cells','Rotate the emphasis','Cross two decisions'])[stage];
+  txt('#diagramTitle',title);
+  $('#diagramContent').innerHTML=`<svg class="plateShow" viewBox="0 0 610 457">${[surfaces,rotations,corners][stage]()}</svg>`;
+}
+clicks('[data-chapter]',b=>chapter(+b.dataset.chapter));
+on('#figNext','click',()=>chapter(ui.stage+1));
+on('#figBack','click',()=>chapter(ui.stage-1));
+
+const scenes=[[["40561237","23107564","02134567"],["10234567","30146257","01324567"],["02143567","10243567","01243567"]],[["01452367","26034157","02416357"],["02416537","13046527","02413657"],["30415627","01253467","03124567"]],[["04561723","21073564","01245673"],["10235674","02316457","02135647"],["10324756","20513674","01235467"]]];
+const tiles=['40517263','17240365','63417250','57062413','21736054','30127546','15603472','62371405','03471526'];
+const zones=()=>tr(['西湾','南滩','外礁'],['Inlet','Shoal','Reef']);
+const orders=()=>tr(['看灯光','看历史','联合排序'],['Light','Past AIS','Joint']);
+const keys=()=>tr(['光群迁移','强光集中'],['Moving clusters','Bright patches']);
+const scheduleNames=()=>tr({even:'平均分',rotate:'轮流侧重',manual:'自定义'},{even:'Equal',rotate:'Rotate',manual:'Custom'});
+const even=[2,2,2],rotating=[4,1,1],manual=[3,2,1];
+const defaults=()=>({rank:2,plan:'rotate',custom:[...manual],month:0,deck:0,open:false,base:0,inspected:null,ledger:false});
+let game=defaults();
+const slotPattern=()=>game.plan==='even'?even:game.plan==='rotate'?rotating:game.custom;
+const mName=m=>tr(['第一月','第二月','第三月'][m],'Month '+(m+1));
+function fromQuery(){
+  const get=(k,max,f)=>param.has(k)&&/^\d$/.test(param.get(k))&&+param.get(k)<=max?+param.get(k):f;
+  game.rank=get('r',2,2);game.month=get('m',2,0);game.base=get('b',1,0);game.deck=get('s',1,0);
+  game.open=param.get('show')==='1';game.plan=['even','rotate','manual'].includes(param.get('p'))?param.get('p'):'rotate';
+  const q=param.get('q')||'';if(/^[1-4]{3}$/.test(q)&&q.split('').reduce((a,c)=>a+Number(c),0)===6)game.custom=q.split('').map(Number);
+  if(['lights','tracks','both'].includes(param.get('layer')))ui.layer=param.get('layer');ui.spot=get('point',2,0);
+  ui.stage=get('panel',2,0);
+}
+function scenarioLink(){
+  const qp=new URLSearchParams({lang:ui.en?'en':'zh',m:game.month,s:game.deck,r:game.rank,p:game.plan,q:game.custom.join(''),b:game.base,show:+game.open,layer:ui.layer,point:ui.spot,panel:ui.stage});
+  return 'https://lucasje308-spec.github.io/squid-scope/?'+qp+'#lab';
+}
+function orderCard(m,z){
+  const family=(z+3-m)%3;const lists=scenes[m][family];
+  const stars=game.deck?lists[0].slice(0,[[4,1,1],[3,1,2],[3,2,1]][m][family]):family===0?'0123':'0';
+  return {lists,stars,tiles:tiles[m*3+z],family};
+}
+const slots=(p,m,z)=>p[(z+3-m)%3];
+function hits(r,p,m,z){
+  const {lists,stars}=orderCard(m,z);
+  return [...lists[r].slice(0,slots(p,m,z))].filter(k=>stars.includes(k)).length;
+}
+function score(r,p){
+  let n=0;for(let m=0;m<3;m++)for(let z=0;z<3;z++)n+=hits(r,p,m,z);
+  return n;
+}
+function totals(){
+  const p=slotPattern();const identical=p.every(n=>n===2);
+  const alt=identical?rotating:p;
+  const a=score(game.base,even),b=score(game.base,alt),c=score(2,even),d=score(2,alt);
+  return {a,b,c,d,i:(d-c)-(b-a),other:identical?'rotate':game.plan,now:score(game.rank,p)};
+}
+function shift(z,n){
+  const i=(z+3-game.month)%3;
+  const next=[...slotPattern()];
+  if(next[i]+n>4||next[i]+n<1)return;
+  const donors=[(i+1)%3,(i+2)%3].sort((a,b)=>n*(next[b]-next[a]));
+  next[i]+=n;next[donors[0]]-=n;
+  game.custom=next;game.plan='manual';game.ledger=true;
+  render();
+  const b=$('[data-step="'+z+':'+n+'"]');
+  (b.disabled?$('[data-step="'+z+':'+(-n)+'"]'):b).focus({preventScroll:true});
+}
+function cellArt(index,rL,rH){
+  let svg='';
+  const count=[11,7,5,3,2,1,1,0][rL];
+  const weight=[3,2,2,1,1,1,0,0][rH];
+  for(let j=0;j<weight;j++){
+    const y=6+(j*13+index*11)%33, dy=18-(j*9+index*5)%36;
+    svg+=`<path d="M-4 ${y} Q30 ${y+dy} 52 ${50-y} T112 ${y+dy/2}" fill="none" stroke="#63ecd6" stroke-width="${1.8-.15*rH}" opacity="${.92-rH*.094}"/>`;
+  }
+  for(let j=0;j<count;j++){
+    const x=21+(index*13+j*29)%64,y=12+(index*3+j*11)%38;
+    svg+=`<circle cx="${x}" cy="${y}" r="6" fill="#f3922b40"/><circle cx="${x}" cy="${y}" r="${rL>4?1.5:2.3}" fill="#ffdb8d"/>`;
+  }
+  return `<svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">${svg}</svg>`;
+}
+function areaHTML(z){
+  const m=game.month,p=slotPattern(),n=slots(p,m,z),cards=orderCard(m,z),name=zones()[z];
+  const found=hits(game.rank,p,m,z);
+  const adjust=(sign)=>`<button data-step="${z}:${sign}" aria-label="${sign===1?tr('增加','Add one to '):tr('减少','Remove one from ')}${name}${tr('一个名额','')}" ${(sign===1?n===4:n===1)?'disabled':''}>${sign===1?'+':'−'}</button>`;
+  let cells='';
+  [...cards.tiles].forEach((k,i)=>{
+    const r=cards.lists.map(s=>s.indexOf(k)+1),rank=r[game.rank],picked=rank<=n;
+    const star=game.open&&cards.stars.includes(k);
+    const desc=tr(`${name} 第${i+1}格，排第${rank}，${picked?'入选':'未选'}`,`${name}, cell ${i+1}, rank ${rank}, ${picked?'selected':'unselected'}`)+(game.open?(star?tr('，有星标',', star'):tr('，无星标',', no star')):'');
+    cells+=`<button class="cell${picked?' picked':''}${star?' hasStar':''}" aria-label="${desc}" aria-pressed="${game.inspected===z*8+i}" data-cell="${z*8+i}" style="--x:${(i*13+m*22)%66+27}%;--y:${(i*37+z*53)%88+4}%">${cellArt(i+z*8+m*24,r[0]-1,r[1]-1)}${picked?'<b>'+rank+'</b>':''}${star?'<span class="cardStar" aria-hidden="true">✦</span>':''}</button>`;
+  });
+  return `<div class="area"><div class="areaHead"><h3>${name}</h3><div class="adjust">${adjust(-1)}<span>${n}</span>${adjust(1)}</div></div><div class="pieces">${cells}</div><div class="underCards"><div class="tally">${[0,1,2,3].map(i=>'<i class="'+(i<n?'used':'')+'"></i>').join('')}</div>${game.open?tr('选中 '+found+' 颗星',found+' '+(found===1?'star':'stars')):tr('选 '+n+' / 8 格',n+' of 8 selected')}</div></div>`;
+}
+function inspect(){
+  $$('.cell').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.cell===game.inspected)));
+  $('#inspectReset').hidden=game.inspected===null;
+  if(game.inspected===null){
+    txt('#inspect',game.open?tr('实心亮星是选中的目标，灰星是漏选的目标。下方比较三个月的清单。','Bright stars are hits. Grey stars were missed. Compare three-month totals below.'):
+      tr('点任意海格对比三种名次，用 + / − 调整名额。','Choose a cell to compare ranks, or use + / − to change the allocation.'));
+    return;
+  }
+  const z=Math.floor(game.inspected/8),i=game.inspected%8;
+  const {tiles:t,lists}=orderCard(game.month,z);
+  const r=lists.map(a=>a.indexOf(t[i])+1);
+  $('#inspect').innerHTML=`<strong>${zones()[z]} · ${tr('第 '+(i+1)+' 格','Cell '+(i+1))}</strong>${r.map((q,o)=>`<span class="${game.rank===o?'current':''}">${orders()[o]} #${q}</span>`).join('')}`;
+}
+function ledger(){
+  $('#ledger').hidden=!game.ledger;
+  $('#budget').setAttribute('aria-expanded',String(game.ledger));
+  const p=slotPattern();
+  const head=zones().map(t=>'<th scope="col">'+t+'</th>').join('');
+  const body=[0,1,2].map(m=>`<tr class="${m===game.month?'thisRow':''}"><th scope="row">${mName(m)}</th>${[0,1,2].map(z=>'<td>'+slots(p,m,z)+'</td>').join('')}<td>6</td></tr>`).join('');
+  $('#ledger').innerHTML=`<table><caption class="sr">${tr('三个月的名额','Three-month allocation')}</caption><thead><tr><td></td>${head}<th scope="col">${tr('合计','Total')}</th></tr></thead><tbody>${body}</tbody><tfoot><tr><th scope="row">${tr('合计','Total')}</th><td>6</td><td>6</td><td>6</td><td>18</td></tr></tfoot></table><p>${tr('每月每区至少一格。手动增减会在其他区移入或移出名额，随后按月轮转。每月复核六格，三个月每区也恰好六格。','Each region gets at least one place a month. Edits transfer one place within a month. The pattern rotates, keeping six reviews per month and six per region across the season.')}</p>`;
+}
+const signed=n=>n===0?'0':(n>0?'+':'−')+Math.abs(n);
+function explain(t){
+  const {a,b,c,d,i,other}=t;
+  const bname=orders()[game.base],sname=scheduleNames()[other];
+  return tr(`从平均分换成「${sname}」，「${bname}」的得分变化为 ${signed(b-a)}，联合排序的变化为 ${signed(d-c)}。两次变化相差 ${signed(i)} 颗星。`,
+    `Moving from equal allocation to ${sname.toLowerCase()} changes the ${bname} score by ${signed(b-a)} and the joint score by ${signed(d-c)}. The difference between these changes is ${signed(i)} stars.`);
+}
+function results(){
+  const t=totals(),{a,b,c,d,i,other,now}=t;
+  const plan=scheduleNames()[other];const ref=orders()[game.base];
+  txt('#cmpTitle',tr('你的清单选中了 '+now+' / 18 颗星。','Your list found '+now+' of 18 stars.'));
+  txt('#comparisonText',explain(t));
+  const pct=v=>`<span class="sparkbar"><i style="width:${v*100/18}%"></i></span>`;
+  const row=(name,u,v,rnk)=>`<tr><th scope="row">${name}</th><td class="${game.rank===rnk&&slotPattern().every(n=>n===2)?'chosen':''}"><b>${u}</b>${pct(u)}</td><td class="${game.rank===rnk&&!slotPattern().every(n=>n===2)?'chosen':''}"><b>${v}</b>${pct(v)}</td><td>${signed(v-u)}</td></tr>`;
+  $('#matrix').innerHTML=`<table><caption>${tr('同样是 18 个名额，四种搭配各选中几颗星？','Four combinations, 18 places each. How many stars?')}</caption><thead><tr><th scope="col">${tr('排序','Ranking')}</th><th scope="col">${scheduleNames().even}</th><th scope="col">${plan}</th><th scope="col">${tr('变化','Change')}</th></tr></thead><tbody>${row(ref,a,b,game.base)}${row(orders()[2],c,d,2)}</tbody></table>
+  <div class="equation"><span>${tr('交互量','Interaction')}</span><b>(${d} − ${c}) − (${b} − ${a}) = <strong>${signed(i)}</strong></b></div>`;
+  const context=i===0?tr('这套底牌下，两种排序换排期带来的变化相同。','For this key, the two scheduling effects match.'):i>0?tr('这套底牌下，换排期对联合排序更有利。','With this key, reallocating favours the joint order more.'):tr('这套底牌下，换排期对参照排序更有利。','With this key, reallocating favours the reference order more.');
+  txt('#caseName',keys()[game.deck]+tr(' · ',' · '));
+  txt('#swapKey',tr('改用「'+keys()[1-game.deck]+'」','Try '+keys()[1-game.deck].toLowerCase()));
+  txt('#interpret',context+' '+tr('换一套底牌再试。星数只解释比较方法，不代表实测效果。','Try the other key. Stars illustrate a comparison only. They do not measure real performance.'));
+}
+function render(){
+  const g=game;
+  select('#orders button','order',g.rank);select('#plans button','plan',g.plan);select('#months button','month',g.month);
+  select('#reference button','base',g.base);select('#scenarios button','deck',g.deck);
+  $('#areas').innerHTML=[0,1,2].map(areaHTML).join('');
+  const count=[0,1,2].reduce((n,z)=>n+hits(g.rank,slotPattern(),g.month,z),0);
+  const now=tr('当月 6 格','6 places')+(g.open?tr(' · 选中 '+count+' 颗星',' · '+count+(count===1?' star':' stars')):'');
+  txt('#monthRead',now);txt('#starCaption',g.open?tr('虚构目标','Fictional target'):tr('底牌待揭','Hidden stars'));
+  txt('#reveal span',g.open?tr('收起底牌','Hide key'):tr('核验三个月','Reveal all months'));
+  $('#reveal').setAttribute('aria-expanded',String(g.open));
+  $('#compare').hidden=!g.open;
+  inspect();ledger();if(g.open)results();
+  txt('#live',[mName(g.month),orders()[g.rank],scheduleNames()[g.plan],[0,1,2].map(z=>zones()[z]+' '+slots(slotPattern(),g.month,z)).join(', '),now,g.open?$('#cmpTitle').textContent:''].join(' · '));
+}
+
+clicks('#orders button',b=>{game.rank=+b.dataset.order;if(game.rank!==2)game.base=game.rank;render()});
+clicks('#plans button',b=>{game.plan=b.dataset.plan;game.ledger=game.plan==='manual';render()});
+clicks('#months button',b=>{game.month=+b.dataset.month;game.inspected=null;render()});
+clicks('#reference button',b=>{game.base=+b.dataset.base;render()});
+clicks('#scenarios button',b=>{game.deck=+b.dataset.deck;render()});
+on('#backBoard','click',()=>focusTo('#desk'));
+on('#swapKey','click',()=>{game.deck=1-game.deck;render()});
+on('#reset','click',()=>{game=defaults();render()});
+on('#areas','click',e=>{
+  const el=e.target.closest('button');if(!el||el.disabled)return;
+  if(el.dataset.step){const [z,n]=el.dataset.step.split(':').map(Number);shift(z,n);return}
+  if(el.hasAttribute('data-cell')){game.inspected=game.inspected===+el.dataset.cell?null:+el.dataset.cell;inspect()}
+});
+on('#inspectReset','click',()=>{const k=game.inspected;game.inspected=null;inspect();$('[data-cell="'+k+'"]')?.focus({preventScroll:true})});
+on('#budget','click',()=>{game.ledger=!game.ledger;ledger()});
+on('#reveal','click',()=>{
+  game.open=!game.open;render();
+  if(game.open)requestAnimationFrame(()=>focusTo('#compare'));
+});
+clicks('[data-help]',b=>{
+  const d=$('#helpDialog');
+  if(b.dataset.help==='1'){d.showModal();document.body.classList.add('lock')}else d.close();
+});
+on('#helpDialog','close',()=>document.body.classList.remove('lock'));
+on('#helpDialog','click',e=>{if(e.target===$('#helpDialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
+let toastTimer;
+function notice(t){clearTimeout(toastTimer);txt('#toast',t);$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,3300)}
+on('#share','click',async()=>{
+  const url=scenarioLink();
+  try{await navigator.clipboard.writeText(url);notice(tr('已复制情景链接','Scenario link copied'))}
+  catch{window.prompt(tr('复制这个情景链接','Copy this scenario link'),url)}
+});
+on('#download','click',()=>{
+  const c=document.createElement('canvas');c.width=1500;c.height=1060;
+  const g=c.getContext('2d'),ink='#091c29',amber='#ffc678',white='#eff8f4',mint='#75e3cf',grey='#aac3cb';
+  const text=(v,x,y,size,col=white,w=400,align='left',limit=1300)=>{
+    g.textAlign=align;g.fillStyle=col;g.font=w+' '+size+'px Arial, "Microsoft YaHei","PingFang SC",sans-serif';g.fillText(v,x,y,limit);
+  };
+  const box=(x,y,w,h,fill)=>{g.fillStyle=fill;g.fillRect(x,y,w,h)};
+  box(0,0,1500,1060,ink);box(0,0,1500,12,amber);
+  g.save();g.translate(74,63);g.scale(1.35,1.35);
+  g.fillStyle=amber;g.fill(new Path2D('M24 2 33.7 13.2C36.8 16.8 39 21.6 39 25.2l-6.1-1.9c-1.1 3.2-4.2 5.2-8.9 5.2s-7.8-2-8.9-5.2L9 25.2c0-3.6 2.2-8.4 5.3-12L24 2Z'));
+  g.fillStyle=ink;g.fill(new Path2D('M24 7.8c3.7 5 6.7 9.2 6.7 13.5a6.7 6.7 0 0 1-13.4 0c0-4.3 3-8.5 6.7-13.5'));
+  g.fillStyle=white;g.beginPath();g.arc(24,21,3.5,0,2*Math.PI);g.fill();
+  g.strokeStyle=mint;g.lineWidth=3.2;g.lineCap='round';g.stroke(new Path2D('M11.4 38.6c4.6-.7 7.4-3.7 7.4-8m-.2 13.4c4-3.9 5.4-7.7 5.4-12.2m5.2-1.2c0 7 3.8 10.3 9.4 10.3M34 28.5c.5 3.4 2.5 5.1 5.8 5.1M14 28.5c-.3 2-1.3 3.2-3.9 3.9'));g.restore();
+  text('SquidScope',151,109,41,white,600);
+  text(tr('虚构教学推演 · 非实验数据','FICTIONAL EXERCISE  /  NO EMPIRICAL DATA'),1410,106,27,amber,600,'right');
+  const {a,b,c:cc,d,i,other,now}=totals();
+  text(tr('三个月，你选中了 '+now+' / 18 颗星。','Three months, '+now+' of 18 stars selected.'),85,230,64,white,600);
+  text([keys()[game.deck],orders()[game.rank],scheduleNames()[game.plan],tr('首月分配 ','Month 1 split ')+slotPattern().join(' / ')].join('   ·   '),86,299,32,grey);
+  const rows=[[tr('排序','Ranking'),scheduleNames().even,scheduleNames()[other],tr('变化','Change')],[orders()[game.base],a,b,signed(b-a)],[orders()[2],cc,d,signed(d-cc)]];
+  rows.forEach((row,r)=>{
+    const y=357+r*108;box(85,y,1325,102,r===0?'#193445':'#102a38');
+    row.forEach((v,k)=>text(v,[123,696,990,1262][k],y+64,r?39:30,k===3&&r?mint:white,r?600:400,k?'center':'left',k?257:467));
+  });
+  text(tr('交互量','Interaction'),88,775,37,grey,500);
+  text('('+d+' − '+cc+') − ('+b+' − '+a+') = '+signed(i),1402,781,55,mint,600,'right');
+  box(85,844,1325,2,'#365160');
+  text(tr('所有星标、顺序及场景均为虚构，不对应真实作业工时、渔获或经济成效。','All stars, orders and scenarios are fictional. No fishing hours, catch or savings are measured here.'),85,916,29,white);
+  text('lucasje308-spec.github.io/squid-scope/',85,983,28,grey);
+  const aTag=document.createElement('a');aTag.href=c.toDataURL('image/png');aTag.download='SquidScope-fictional-'+tr('zh','en')+'.png';aTag.click();
+});
+on('#lang','click',()=>{
+  ui.en=!ui.en;
+  const y=$$('main>section').find(s=>s.getBoundingClientRect().bottom>110);
+  const top=y?.getBoundingClientRect().top;
+  locale();view();chapter(ui.stage);render();
+  if(location.protocol!=='file:'){
+    const u=new URL(location.href);u.searchParams.set('lang',ui.en?'en':'zh');
+    history.replaceState(null,'',u.href);
+  }
+  if(y)window.scrollBy({top:y.getBoundingClientRect().top-top,behavior:'instant'});
+  highlight();
+});
+fromQuery();locale();trails();view();chapter(ui.stage);render();highlight();
+})();</script>
+</body>
+</html>
